@@ -205,6 +205,132 @@ def check_error_contrast(b, base):
     assert ratio >= 4.5, f'error text contrast {ratio:.2f}'
 
 
+# --- Accessibility (standing requirements, see CLAUDE.md "Accessibility") ---
+
+def check_a11y_alt_text(b, base):
+    for lang in PAGES:
+        p, _ = open_page(b, base, lang)
+        bad = p.evaluate("""[...document.querySelectorAll('img')].filter(i => {
+            if (!i.hasAttribute('alt')) return true;
+            const alt = i.getAttribute('alt').trim(), hidden = i.closest('[aria-hidden=true]');
+            if (alt === '') return !hidden && !i.classList.contains('shield-mark') && !i.classList.contains('fra-watermark');
+            return /^(image|img|logo|client|photo|picture|عميل|صورة|شعار)$/i.test(alt);
+        }).map(i => i.getAttribute('src') + ' alt=' + i.getAttribute('alt'))""")
+        assert not bad, f'{lang}: missing/weak alt {bad}'
+
+
+def check_a11y_headings(b, base):
+    for lang in PAGES:
+        p, _ = open_page(b, base, lang)
+        levels = p.evaluate("[...document.querySelectorAll('h1,h2,h3,h4,h5,h6')].map(h => +h.tagName[1])")
+        assert levels.count(1) == 1, f'{lang}: {levels.count(1)} h1s'
+        assert levels[0] == 1, f'{lang}: first heading is h{levels[0]}'
+        jumps = [(a, c) for a, c in zip(levels, levels[1:]) if c > a + 1]
+        assert not jumps, f'{lang}: heading levels skip {jumps}'
+
+
+def check_a11y_zoom(b, base):
+    # 400% zoom of a 1280px window = 320 CSS px (WCAG 1.4.10 reflow)
+    for lang in PAGES:
+        p, _ = open_page(b, base, lang, width=320)
+        sw = p.evaluate("document.documentElement.scrollWidth")
+        assert sw <= 320, f'{lang}@320: scrollWidth {sw}'
+        meta = p.evaluate("document.querySelector('meta[name=viewport]').content")
+        assert 'user-scalable=no' not in meta and 'maximum-scale' not in meta, f'{lang}: zoom blocked ({meta})'
+    # text-only zoom (browser "font size" setting): root size must be relative, and 200% text must still fit
+    for lang in PAGES:
+        p, _ = open_page(b, base, lang, width=1280)
+        root = p.evaluate("[...document.styleSheets].flatMap(s => [...s.cssRules]).find(r => r.selectorText === 'html')?.style.fontSize")
+        assert not root or not root.endswith('px'), f'{lang}: html font-size is {root} (ignores browser text size)'
+        p.evaluate("document.documentElement.style.fontSize = '200%'")
+        p.wait_for_timeout(200)
+        sw = p.evaluate("document.documentElement.scrollWidth")
+        assert sw <= 1280, f'{lang}: 200% text overflows ({sw})'
+
+
+def check_a11y_keyboard(b, base):
+    for lang in PAGES:
+        p, _ = open_page(b, base, lang, reduced=True)
+        p.evaluate("""window.__base = new Map(); document.querySelectorAll('a[href],button,input,select,textarea,[tabindex]').forEach(e => {
+            const s = getComputedStyle(e); window.__base.set(e, [s.outlineStyle, s.boxShadow, s.borderBottomColor, s.backgroundColor].join('|')); })""")
+        seen, bad = set(), []
+        for _ in range(120):
+            p.keyboard.press('Tab')
+            r = p.evaluate("""(() => { const e = document.activeElement; if (!e || e === document.body) return null;
+                const s = getComputedStyle(e), now = [s.outlineStyle, s.boxShadow, s.borderBottomColor, s.backgroundColor].join('|');
+                const rect = e.getBoundingClientRect();
+                return {id: e.outerHTML.slice(0, 80), shown: now !== window.__base.get(e) || s.outlineStyle !== 'none',
+                        onscreen: rect.width > 0 && rect.height > 0}; })()""")
+            if not r or r['id'] in seen:
+                continue
+            seen.add(r['id'])
+            if not (r['shown'] and r['onscreen']):
+                bad.append(r)
+        assert len(seen) > 30, f'{lang}: only {len(seen)} elements reachable by Tab'
+        assert not bad, f'{lang}: focus not visible on {bad[:3]}'
+        # widgets expose their state
+        p.set_viewport_size({'width': 375, 'height': 800})
+        assert p.get_attribute('#navToggle', 'aria-expanded') == 'false', f'{lang}: nav toggle has no aria-expanded'
+        p.evaluate("document.getElementById('navToggle').click()")
+        assert p.get_attribute('#navToggle', 'aria-expanded') == 'true', f'{lang}: nav toggle aria-expanded not updated'
+        broken = p.evaluate("""[...document.querySelectorAll('[role=tablist]')].filter(t => !t.querySelector('[role=tab]')).length""")
+        assert broken == 0, f'{lang}: tablist without tabs'
+        pressed = p.evaluate("[...document.querySelectorAll('.segment-tab')].map(t => t.getAttribute('aria-pressed') || t.getAttribute('aria-selected'))")
+        assert pressed == ['true', 'false'], f'{lang}: segment tabs state {pressed}'
+        unlabelled = p.evaluate("""[...document.querySelectorAll('[role=radiogroup]')].filter(g => !g.getAttribute('aria-labelledby') && !g.getAttribute('aria-label')).length""")
+        assert unlabelled == 0, f'{lang}: unlabelled radio group'
+        stuck = p.evaluate("""[...new Set([...document.querySelectorAll('.logo-marquee')].map(m => m.closest('section')))]
+            .filter(s => !s.querySelector('button.marquee-toggle')).map(s => s.id)""")
+        assert not stuck, f'{lang}: moving marquees with no pause button in {stuck} (WCAG 2.2.2)'
+    # the pause button actually stops the motion
+    p, _ = open_page(b, base, 'en')
+    p.evaluate("document.querySelector('#trusted .marquee-toggle').click()")
+    states = p.evaluate("[...document.querySelectorAll('#trusted .logo-marquee-track')].map(t => getComputedStyle(t).animationPlayState)")
+    assert states and all(s == 'paused' for s in states), f'marquee pause gave {states}'
+
+
+def check_a11y_contrast(b, base):
+    # every visible text run vs its effective background; section glows are judged on --ink-700, their lightest point
+    for lang in PAGES:
+        p, _ = open_page(b, base, lang, reduced=True)
+        bad = p.evaluate("""(() => {
+            const parse = s => { const m = s.match(/[0-9.]+/g); return m ? m.map(Number).concat([1]).slice(0, 4) : [0,0,0,0]; };
+            const over = (f, b) => [0,1,2].map(i => f[i] * f[3] + b[i] * (1 - f[3])).concat([1]);
+            const lum = c => { const [r, g, bl] = c.slice(0, 3).map(v => { v /= 255; return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; });
+                return 0.2126 * r + 0.7152 * g + 0.0722 * bl; };
+            const bgOf = el => { const stack = [];
+                for (let e = el; e; e = e.parentElement) { const s = getComputedStyle(e), c = parse(s.backgroundColor);
+                    if (c[3] > 0) stack.push(c);
+                    if (c[3] >= 1) break;
+                    if (e.matches('section, footer') && s.backgroundImage !== 'none') { stack.push([25, 56, 83, 1]); break; } }
+                let bg = [12, 36, 54, 1]; for (const c of stack.reverse()) bg = over(c, bg); return bg; };
+            const out = [];
+            const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+            for (let n; (n = walker.nextNode());) {
+                const el = n.parentElement; if (!n.textContent.trim() || !el || el.closest('[aria-hidden=true], #intro, noscript, script, style, option')) continue;
+                const r = el.getBoundingClientRect(), s = getComputedStyle(el);
+                if (!r.width || s.visibility === 'hidden' || el.closest('[hidden]') || !el.checkVisibility({opacityProperty: false})) continue;
+                const bg = bgOf(el), fg = over(parse(s.color), bg);
+                const ratio = (Math.max(lum(fg), lum(bg)) + 0.05) / (Math.min(lum(fg), lum(bg)) + 0.05);
+                const large = parseFloat(s.fontSize) >= 24 || (parseFloat(s.fontSize) >= 18.66 && +s.fontWeight >= 700);
+                if (ratio < (large ? 3 : 4.5)) out.push(`${n.textContent.trim().slice(0, 30)} (${el.className || el.tagName}) ${ratio.toFixed(2)}`);
+            }
+            return [...new Set(out)];
+        })()""")
+        assert not bad, f'{lang}: low contrast {bad[:6]}'
+
+
+def check_a11y_captions(b, base):
+    for lang in PAGES:
+        p, _ = open_page(b, base, lang)
+        vids = p.evaluate("[...document.querySelectorAll('video')].filter(v => !v.querySelector('track[kind=captions], track[kind=subtitles]')).length")
+        assert vids == 0, f'{lang}: {vids} videos without captions'
+        # scene illustrations (not small icons) carry a written description
+        bare = p.evaluate("""[...document.querySelectorAll('.hero-svg, .stairs-svg, .table-svg, .faq-svg')]
+            .filter(s => s.getAttribute('role') !== 'img' || !(s.getAttribute('aria-label') || '').trim()).map(s => s.className.baseVal)""")
+        assert not bare, f'{lang}: illustrations without a description {bare}'
+
+
 CHECKS = {k[len('check_'):]: v for k, v in list(globals().items()) if k.startswith('check_')}
 
 if __name__ == '__main__':

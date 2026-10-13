@@ -56,7 +56,7 @@
     --ink-700: #193853;
     --cream: #f5efe6;
     --cream-muted: rgba(245, 239, 230, 0.68);
-    --cream-faint: rgba(245, 239, 230, 0.55);
+    --cream-faint: rgba(245, 239, 230, 0.6);
     --line: rgba(245, 239, 230, 0.12);
     --gold: #b8a670;
     --teal: #80c8c0;
@@ -78,7 +78,7 @@
 
 html {
     scroll-behavior: smooth;
-    font-size: 16px;
+    font-size: 100%; /* relative, so the browser's text-size setting still applies */
     overflow-x: clip; /* clip, not hidden: hidden makes a scroll container and breaks position: sticky */
     background: var(--ink-900);
 }
@@ -1073,8 +1073,48 @@ html:not(.intro-play) .hero-fra-link::after {
 }
 
 .logo-marquee:hover .logo-marquee-track,
-.logo-marquee.is-paused .logo-marquee-track {
+.logo-marquee.is-paused .logo-marquee-track,
+.logo-marquee.is-stopped .logo-marquee-track {
     animation-play-state: paused;
+}
+
+.marquee-ctrl {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 1.25rem;
+}
+
+.marquee-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 44px;
+    padding: 0 0.25rem;
+    background: none;
+    border: none;
+    font-family: var(--font-body);
+    font-size: 0.85rem;
+    color: var(--cream-faint);
+    cursor: pointer;
+    transition: color var(--transition);
+}
+
+.marquee-toggle:hover {
+    color: var(--cream);
+}
+
+.marquee-toggle svg {
+    width: 16px;
+    height: 16px;
+}
+
+.marquee-toggle .i-play,
+.marquee-toggle[aria-pressed="true"] .i-pause {
+    display: none;
+}
+
+.marquee-toggle[aria-pressed="true"] .i-play {
+    display: inline;
 }
 
 .logo-marquee-group {
@@ -1313,6 +1353,7 @@ html:not(.intro-play) .hero-fra-link::after {
 .form-group textarea:focus {
     outline: none;
     border-bottom-color: var(--teal);
+    box-shadow: 0 1px 0 var(--teal); /* 2px underline: a 1px colour change alone is too faint to find */
 }
 
 .form-group textarea {
@@ -1839,8 +1880,8 @@ html:not(.intro-play) .hero-fra-link::after {
     color: var(--cream-muted);
 }
 
-.footer-links h5,
-.footer-contact h5 {
+.footer-links h2,
+.footer-contact h2 {
     font-size: 0.75rem;
     font-weight: 500;
     letter-spacing: 0.2em;
@@ -2008,7 +2049,7 @@ html:not(.intro-play) .hero-fra-link::after {
 
 @media (max-width: 768px) {
     html {
-        font-size: 15px;
+        font-size: 93.75%;
     }
 
         .hero {
@@ -2164,8 +2205,8 @@ html:not(.intro-play) .hero-fra-link::after {
 .lang-ar .btn,
 .lang-ar .stat-label,
 .lang-ar .form-group label,
-.lang-ar .footer-links h5,
-.lang-ar .footer-contact h5,
+.lang-ar .footer-links h2,
+.lang-ar .footer-contact h2,
 .lang-ar .fra-label,
 .lang-ar .fra-reglabel,
 .lang-ar .fra-verify,
@@ -2274,6 +2315,10 @@ html:not(.intro-play) .lang-ar .hero-fra-link::after {
     animation: none;
 }
 
+.low-end-device .marquee-ctrl {
+    display: none;
+}
+
 @media (prefers-reduced-motion: reduce) {
     *,
     *::before,
@@ -2289,6 +2334,10 @@ html:not(.intro-play) .lang-ar .hero-fra-link::after {
 
     .logo-marquee-track {
         animation: none;
+    }
+
+    .marquee-ctrl {
+        display: none;
     }
 }
 

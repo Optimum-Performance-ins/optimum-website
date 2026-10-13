@@ -140,22 +140,26 @@ document.addEventListener('DOMContentLoaded', () => {
     onScroll();
 
     // --- Mobile Menu Toggle ---
-    navToggle.addEventListener('click', () => {
-        navToggle.classList.toggle('active');
-        navLinks.classList.toggle('open');
-    });
+    const setMenu = (open) => {
+        navToggle.classList.toggle('active', open);
+        navLinks.classList.toggle('open', open);
+        navToggle.setAttribute('aria-expanded', String(open));
+    };
+
+    navToggle.addEventListener('click', () => setMenu(!navLinks.classList.contains('open')));
 
     navAnchors.forEach(anchor => {
-        anchor.addEventListener('click', () => {
-            navToggle.classList.remove('active');
-            navLinks.classList.remove('open');
-        });
+        anchor.addEventListener('click', () => setMenu(false));
     });
 
     document.addEventListener('click', (e) => {
-        if (!navbar.contains(e.target) && navLinks.classList.contains('open')) {
-            navToggle.classList.remove('active');
-            navLinks.classList.remove('open');
+        if (!navbar.contains(e.target) && navLinks.classList.contains('open')) setMenu(false);
+    });
+
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && navLinks.classList.contains('open')) {
+            setMenu(false);
+            navToggle.focus();
         }
     });
 
@@ -232,6 +236,16 @@ document.addEventListener('DOMContentLoaded', () => {
         }, { rootMargin: '100px 0px' });
 
         marquees.forEach(el => marqueeObserver.observe(el));
+
+        // Pause button (WCAG 2.2.2): stops every marquee in its section
+        document.querySelectorAll('.marquee-toggle').forEach(btn => {
+            const group = btn.closest('section').querySelectorAll('.logo-marquee');
+            btn.addEventListener('click', () => {
+                const stop = btn.getAttribute('aria-pressed') !== 'true';
+                btn.setAttribute('aria-pressed', String(stop));
+                group.forEach(m => m.classList.toggle('is-stopped', stop));
+            });
+        });
     }
 
     // --- Carousels (testimonials, services) ---
@@ -396,8 +410,10 @@ document.addEventListener('DOMContentLoaded', () => {
         tab.addEventListener('click', () => {
             const segment = tab.dataset.segment;
 
-            segmentTabs.forEach(t => t.classList.remove('active'));
-            tab.classList.add('active');
+            segmentTabs.forEach(t => {
+                t.classList.toggle('active', t === tab);
+                t.setAttribute('aria-pressed', String(t === tab));
+            });
 
             segmentContents.forEach(content => {
                 content.classList.remove('active');
