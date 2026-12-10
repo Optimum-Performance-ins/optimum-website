@@ -6,3 +6,4 @@ extensions.json
 .superpowers/*
 docs/*
 tests/*
+bugs/*
