@@ -76,9 +76,13 @@
 document.addEventListener('DOMContentLoaded', () => {
 
     // --- Device Capability Detection ---
-    const isLowEnd = (navigator.deviceMemory && navigator.deviceMemory < 2) ||
+    // Keep in sync with the pre-paint check in the <head> of both pages (it skips the intro).
+    // deviceMemory is bucketed (0.25/0.5/1/2/4/8 GB) and Chromium-only; <= 2 GB is a budget phone.
+    const conn = navigator.connection || {};
+    const isLowEnd = (navigator.deviceMemory && navigator.deviceMemory <= 2) ||
                      (navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 2) ||
-                     (navigator.connection && navigator.connection.effectiveType === '2g');
+                     conn.saveData === true ||
+                     conn.effectiveType === '2g' || conn.effectiveType === 'slow-2g';
 
     if (isLowEnd) {
         document.body.classList.add('low-end-device');
@@ -101,33 +105,43 @@ document.addEventListener('DOMContentLoaded', () => {
     };
 
     // --- Combined Scroll Handler (RAF-throttled) ---
-    const sections = document.querySelectorAll('section[id]');
+    // Only sections that have a nav link, paired with it once instead of per frame
+    const navSections = [...document.querySelectorAll('section[id]')]
+        .map(section => ({ section, link: navLinks.querySelector(`a[href="#${section.id}"]`) }))
+        .filter(s => s.link);
     let scrollTicking = false;
+
+    // Section bounds and page height are cached and only re-measured when something
+    // resizes (ResizeObserver runs right after layout, so its reads are free). The scroll
+    // frame itself then reads nothing but scrollY.
+    let docHeight = 0;
+    const measure = () => {
+        docHeight = document.documentElement.scrollHeight - window.innerHeight;
+        navSections.forEach(s => {
+            s.top = s.section.offsetTop;
+            s.bottom = s.top + s.section.offsetHeight;
+        });
+    };
+    measure();
+    const hasRO = 'ResizeObserver' in window;
+    if (hasRO) {
+        // Any section growing (content-visibility first render, images, accordion) resizes body
+        new ResizeObserver(() => { measure(); onScroll(); }).observe(document.body);
+    }
 
     const onScroll = () => {
         if (scrollTicking) return;
         scrollTicking = true;
         requestAnimationFrame(() => {
+            if (!hasRO) measure();
             const scrollTop = window.scrollY;
+            const probe = scrollTop + 120;
+            const current = navSections.find(s => probe >= s.top && probe < s.bottom);
 
-            // Progress bar
-            const docHeight = document.documentElement.scrollHeight - window.innerHeight;
-            scrollProgress.style.width = (docHeight > 0 ? (scrollTop / docHeight) * 100 : 0) + '%';
-
-            // Sticky navbar
+            // Progress bar: scaleX is composite-only; animating width re-ran layout every frame
+            scrollProgress.style.transform = 'scaleX(' + (docHeight > 0 ? scrollTop / docHeight : 0) + ')';
             navbar.classList.toggle('scrolled', scrollTop > 100);
-
-            // Active nav highlighting
-            const scrollY = scrollTop + 120;
-            sections.forEach(section => {
-                const top = section.offsetTop;
-                const height = section.offsetHeight;
-                const id = section.getAttribute('id');
-                const link = navLinks.querySelector(`a[href="#${id}"]`);
-                if (link) {
-                    link.classList.toggle('active', scrollY >= top && scrollY < top + height);
-                }
-            });
+            navSections.forEach(s => s.link.classList.toggle('active', s === current));
 
             scrollTicking = false;
         });
@@ -315,16 +329,18 @@ document.addEventListener('DOMContentLoaded', () => {
 
     statNumbers.forEach(el => counterObserver.observe(el));
 
-    // --- Pause logo marquees while off-screen ---
-    const marquees = document.querySelectorAll('.logo-marquee');
-    if (marquees.length) {
-        const marqueeObserver = new IntersectionObserver((entries) => {
+    // --- Pause looping animations while off-screen ---
+    // Infinite CSS animations (marquees, hero particles/rings, section shapes) cost style
+    // work every frame even when nobody can see them; paused animations cost nothing.
+    const loopers = document.querySelectorAll('.logo-marquee, .hero-particles, .hero-ambient, .section-shapes');
+    if (loopers.length) {
+        const loopObserver = new IntersectionObserver((entries) => {
             entries.forEach(entry => {
                 entry.target.classList.toggle('is-paused', !entry.isIntersecting);
             });
         }, { rootMargin: '100px 0px' });
 
-        marquees.forEach(el => marqueeObserver.observe(el));
+        loopers.forEach(el => loopObserver.observe(el));
     }
 
     // --- Carousels (testimonials, services) ---

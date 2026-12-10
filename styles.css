@@ -92,10 +92,16 @@ ul {
     top: 0;
     left: 0;
     height: 3px;
-    width: 0%;
+    width: 100%;
     background: linear-gradient(90deg, var(--color-primary), var(--color-accent));
     z-index: 1001;
-    transition: width 0.05s linear;
+    /* JS sets scaleX(progress); transform needs no layout, unlike width */
+    transform: scaleX(0);
+    transform-origin: left;
+}
+
+.lang-ar .scroll-progress {
+    transform-origin: right;
 }
 
 /* --- Buttons --- */
@@ -106,7 +112,8 @@ ul {
     letter-spacing: 0.03em;
     border-radius: 4px;
     cursor: pointer;
-    transition: all var(--transition);
+    transition: background-color var(--transition), border-color var(--transition),
+        color var(--transition), transform var(--transition), box-shadow var(--transition);
     text-align: center;
     border: 2px solid transparent;
 }
@@ -224,8 +231,9 @@ textarea:focus-visible {
     width: 100%;
     z-index: 1000;
     padding: 1rem 0;
-    background-color: rgba(240, 241, 243, 0.95);
-    backdrop-filter: blur(12px);
+    /* No backdrop-filter: at 97% opacity the blur was invisible, but it re-blurred
+       everything under the fixed bar on every scroll frame (heavy GPU work on cheap phones) */
+    background-color: rgba(240, 241, 243, 0.97);
     transition: padding 0.4s ease, box-shadow 0.4s ease;
 }
 
@@ -268,10 +276,16 @@ textarea:focus-visible {
     position: absolute;
     bottom: -4px;
     left: 0;
-    width: 0;
+    width: 100%;
     height: 2px;
     background: var(--color-accent);
-    transition: width 0.3s ease;
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.3s ease;
+}
+
+.lang-ar .nav-links a::after {
+    transform-origin: right;
 }
 
 .nav-links a:hover,
@@ -281,7 +295,7 @@ textarea:focus-visible {
 
 .nav-links a:hover::after,
 .nav-links a.active::after {
-    width: 100%;
+    transform: scaleX(1);
 }
 
 .nav-actions {
@@ -839,7 +853,7 @@ html:not(.intro-play) .hero-fra-link::after {
     border: 2px solid var(--color-primary);
     background: transparent;
     color: var(--color-primary);
-    transition: all var(--transition);
+    transition: background-color var(--transition), color var(--transition);
 }
 
 .segment-tab:first-child {
@@ -1626,7 +1640,8 @@ html:not(.intro-play) .hero-fra-link::after {
     display: flex;
     width: max-content;
     animation: logo-scroll 40s linear infinite;
-    will-change: transform;
+    /* no will-change: the running animation already gets its own layer, and pinning
+       three ~6000px-wide layers permanently wastes GPU memory on low-end phones */
 }
 
 .logo-marquee--clients .logo-marquee-track {
@@ -1637,9 +1652,23 @@ html:not(.intro-play) .hero-fra-link::after {
     animation-direction: reverse;
 }
 
-.logo-marquee:hover .logo-marquee-track,
-.logo-marquee.is-paused .logo-marquee-track {
+.logo-marquee:hover .logo-marquee-track {
     animation-play-state: paused;
+}
+
+/* Decorative loops leave rendering while their section is off-screen (script.js toggles
+   .is-paused on the container, which stays observable). A paused animation still keeps its
+   compositor layer, and every extra layer is re-layerized each frame, so drop them entirely.
+   They are randomised, so restarting when scrolled back is invisible. */
+.hero-particles.is-paused .particle,
+.hero-ambient.is-paused .ambient-ring,
+.section-shapes.is-paused .shape {
+    display: none;
+}
+
+/* Off-screen marquees stop too (a paused one would still hold a ~6000px-wide layer) */
+.logo-marquee.is-paused .logo-marquee-track {
+    animation-name: none;
 }
 
 .logo-marquee-group {
@@ -2140,7 +2169,7 @@ html:not(.intro-play) .hero-fra-link::after {
     .nav-links {
         position: fixed;
         top: 0;
-        right: -100%;
+        right: 0;
         width: 70%;
         max-width: 300px;
         height: 100vh;
@@ -2149,13 +2178,20 @@ html:not(.intro-play) .hero-fra-link::after {
         justify-content: center;
         gap: 2rem;
         padding: 2rem;
-        transition: right 0.4s ease;
+        /* Slide with transform (composite-only) instead of `right` (layout every frame).
+           Hidden when closed so its links aren't tabbable off-screen; visibility flips
+           after the slide-out finishes. */
+        transform: translateX(calc(100% + 30px));
+        visibility: hidden;
+        transition: transform 0.4s ease, visibility 0s linear 0.4s;
         box-shadow: -5px 0 30px rgba(0, 0, 0, 0.1);
         z-index: 1001;
     }
 
     .nav-links.open {
-        right: 0;
+        transform: none;
+        visibility: visible;
+        transition: transform 0.4s ease, visibility 0s;
     }
 
     .nav-links a {
@@ -2778,6 +2814,12 @@ html:not(.intro-play) .lang-ar .hero-fra-link::after {
 .low-end-device .shape,
 .low-end-device .ambient-ring {
     display: none !important;
+}
+
+/* Fixed backgrounds repaint the whole section on every scroll frame */
+.low-end-device .section--parallax,
+.low-end-device .cinematic-strip--parallax {
+    background-attachment: scroll;
 }
 
 /* Static logo strip when animation is off (low-end devices / reduced motion) */

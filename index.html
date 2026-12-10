@@ -24,6 +24,11 @@
     (function () {
         try {
             if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+            // Low-end devices skip the intro (same test as script.js isLowEnd)
+            var c = navigator.connection || {};
+            if ((navigator.deviceMemory && navigator.deviceMemory <= 2) ||
+                (navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 2) ||
+                c.saveData === true || c.effectiveType === '2g' || c.effectiveType === 'slow-2g') return;
             var nav = performance.getEntriesByType && performance.getEntriesByType('navigation')[0];
             var type = nav ? nav.type : 'navigate';
             if (type === 'reload' || type === 'navigate') {
