@@ -2418,6 +2418,7 @@ html:not(.intro-play) .hero-fra-link::after {
 }
 
 .cinematic-strip--parallax {
+    background-image: url('static/factory_sunset.jpeg');
     background-size: cover;
     background-position: center;
     background-attachment: fixed;
@@ -2469,6 +2470,23 @@ html:not(.intro-play) .hero-fra-link::after {
     background-size: cover;
     background-position: center;
     background-attachment: fixed;
+}
+
+#stats {
+    background-image: url('static/vecteezy_anchored-container-ship-in-port-in-roadstead-in-vladivostok_2030246.jpg');
+}
+
+/* Phones and portrait tablets get copies sized for their screens (sizes are 2-3x the
+   CSS box). Only the image of the matching rule is downloaded. Paths are relative to
+   this stylesheet, so one rule serves both the AR and EN pages. */
+@media (max-width: 768px) {
+    #stats {
+        background-image: url('static/stats-ship-1200.webp');            /* 122 KB vs 446 KB */
+    }
+
+    .cinematic-strip--parallax {
+        background-image: url('static/factory-sunset-1600.webp');        /* 26 KB vs 188 KB */
+    }
 }
 
 .section--parallax::before {
