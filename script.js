@@ -360,8 +360,11 @@ document.addEventListener('DOMContentLoaded', () => {
 
         const makeClone = (card) => {
             const clone = card.cloneNode(true);
+            // Hidden from screen readers and Tab order, but not `inert`: clones are visible
+            // when the loop wraps, and inert would kill their hover and click.
             clone.setAttribute('aria-hidden', 'true');
-            clone.inert = true;
+            clone.querySelectorAll('a, button, input, select, textarea, [tabindex]')
+                .forEach(el => el.setAttribute('tabindex', '-1'));
             return clone;
         };
         track.prepend(...cards.map(makeClone));
