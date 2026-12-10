@@ -1110,6 +1110,7 @@ html:not(.intro-play) .hero-fra-link::after {
 .stat-item {
     padding: 2rem 1rem;
     position: relative;
+    white-space: nowrap; /* keep "7000" and its "+" on one line */
 }
 
 .stat-item::after {
@@ -1144,6 +1145,7 @@ html:not(.intro-play) .hero-fra-link::after {
 
 .stat-label {
     display: block;
+    white-space: normal;
     margin-top: 0.75rem;
     font-size: 1.1rem;
     font-weight: 600;
@@ -2373,7 +2375,7 @@ html:not(.intro-play) .hero-fra-link::after {
     }
 
     .stat-number {
-        font-size: 1.6rem;
+        font-size: 1.45rem;
     }
 
     .stat-suffix {
@@ -2482,6 +2484,11 @@ html:not(.intro-play) .hero-fra-link::after {
 @media (max-width: 768px) {
     #stats {
         background-image: url('static/stats-ship-1200.webp');            /* 122 KB vs 446 KB */
+        /* Phones can't pin the background (attachment falls back to scroll), so "cover"
+           would shrink the whole photo into the short strip: sky, hills, tiny ship.
+           Zoom in on the ship instead, matching the crop desktop shows. */
+        background-size: auto 250%;
+        background-position: 62% 58%;
     }
 
     .cinematic-strip--parallax {
