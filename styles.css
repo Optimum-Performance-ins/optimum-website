@@ -1273,7 +1273,7 @@ html:not(.intro-play) .hero-fra-link::after {
 .form-grid {
     display: grid;
     grid-template-columns: 1.5fr 1fr;
-    gap: 3.5rem;
+    gap: 2.25rem 3.5rem;
     align-items: start;
 }
 
@@ -1423,6 +1423,88 @@ html:not(.intro-play) .hero-fra-link::after {
     color: var(--cream);
 }
 
+/* Consent checkbox — square twin of .radio-option */
+.form-group .check-option {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.85rem;
+    cursor: pointer;
+    text-transform: none;
+    letter-spacing: 0;
+    font-weight: 400;
+}
+
+.check-option input[type="checkbox"] {
+    appearance: none;
+    -webkit-appearance: none;
+    width: 22px;
+    height: 22px;
+    padding: 0;
+    margin: 0.1em 0 0;
+    border: 1.5px solid rgba(245, 239, 230, 0.6);
+    border-radius: 4px;
+    cursor: pointer;
+    position: relative;
+    flex-shrink: 0;
+    transition: border-color 0.2s ease;
+}
+
+.check-option input[type="checkbox"]::after {
+    content: '';
+    position: absolute;
+    left: 6px;
+    top: 2px;
+    width: 6px;
+    height: 12px;
+    border: solid var(--teal);
+    border-width: 0 2px 2px 0;
+    transform: rotate(45deg) scale(0);
+    transition: transform 0.2s ease;
+}
+
+.check-option:hover input[type="checkbox"],
+.check-option input[type="checkbox"]:checked {
+    border-color: var(--teal);
+}
+
+.check-option input[type="checkbox"]:checked::after {
+    transform: rotate(45deg) scale(1);
+}
+
+.check-option input[type="checkbox"]:focus-visible {
+    outline: 2px solid var(--teal);
+    outline-offset: 3px;
+}
+
+.check-option .check-label {
+    font-size: 1.05rem;
+    line-height: 1.5;
+    color: var(--cream);
+}
+
+/* One consent row under both columns: covers the quote form and the meeting card.
+   Outline only, no fill: the ember error text needs the --ink-800 panel behind it for contrast. */
+.form-consent {
+    grid-column: 1 / -1;
+    padding: 1.25rem 1.5rem;
+    border: 1px solid rgba(128, 200, 192, 0.5);
+    border-radius: 14px;
+    transition: border-color var(--transition);
+}
+
+.form-consent.error {
+    border-color: var(--ember);
+}
+
+.form-consent .form-error {
+    font-size: 0.9rem;
+    padding-inline-start: calc(22px + 0.85rem);
+}
+
+.form-group.error .check-option input[type="checkbox"] {
+    border-color: var(--ember);
+}
+
 .form-error {
     font-size: 0.8rem;
     color: var(--ember);
@@ -1482,9 +1564,10 @@ html:not(.intro-play) .hero-fra-link::after {
 }
 
 .trust-signals {
+    grid-column: 1 / -1;
     display: flex;
-    flex-direction: column;
-    gap: 0.85rem;
+    flex-wrap: wrap;
+    gap: 0.85rem 2.5rem;
 }
 
 .trust-item {

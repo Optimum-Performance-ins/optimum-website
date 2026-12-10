@@ -152,6 +152,18 @@ def check_form(b, base):
         # click the radio directly: a smooth scroll in flight can make a pointer click miss
         p.evaluate("document.querySelector('input[name=clientType][value=corporate]').click()")
         p.select_option('#insuranceType', 'marine-cargo')
+        # one privacy consent gates both the quote and the meeting
+        p.locator('#quoteForm [type=submit]').click()
+        p.wait_for_timeout(200)
+        assert p.locator('#formSuccess.show').count() == 0, f'{lang}: quote sent without consent'
+        assert p.locator('.form-consent.error').count() == 1, f'{lang}: no consent error on quote'
+        p.fill('#meetingName', 'Test')
+        p.fill('#meetingPhone', '0100')
+        p.locator('#meetingBtn').click()
+        p.wait_for_timeout(200)
+        assert p.locator('#formSuccess.show').count() == 0, f'{lang}: meeting booked without consent'
+        p.evaluate("document.getElementById('contactConsent').click()")
+        assert p.locator('.form-consent.error').count() == 0, f'{lang}: consent error not cleared'
         p.locator('#quoteForm [type=submit]').click()
         p.wait_for_timeout(200)
         assert p.locator('#formSuccess.show').count() == 1, f'{lang}: success not shown'

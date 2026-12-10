@@ -574,6 +574,28 @@ document.addEventListener('DOMContentLoaded', () => {
     const quoteForm = document.getElementById('quoteForm');
     const formSuccess = document.getElementById('formSuccess');
 
+    // Data-privacy consent: one checkbox under both columns gates the quote and the meeting
+    const contactConsent = document.getElementById('contactConsent');
+    const checkConsent = (focusIfMissing) => {
+        if (!contactConsent) return true;
+        const group = contactConsent.closest('.form-group');
+        if (contactConsent.checked) {
+            group.classList.remove('error');
+            contactConsent.removeAttribute('aria-invalid');
+            return true;
+        }
+        group.classList.add('error');
+        contactConsent.setAttribute('aria-invalid', 'true');
+        if (focusIfMissing) {
+            contactConsent.focus({ preventScroll: true });
+            group.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+        return false;
+    };
+    if (contactConsent) {
+        contactConsent.addEventListener('change', () => { if (contactConsent.checked) checkConsent(false); });
+    }
+
     if (quoteForm) {
         quoteForm.addEventListener('submit', (e) => {
             e.preventDefault();
@@ -615,6 +637,8 @@ document.addEventListener('DOMContentLoaded', () => {
                 insuranceType.closest('.form-group').classList.add('error');
                 isValid = false;
             }
+
+            if (!checkConsent(isValid)) isValid = false;
 
             if (isValid) {
                 // Analytics conversion event (non-PII only).
@@ -660,6 +684,8 @@ document.addEventListener('DOMContentLoaded', () => {
             } else {
                 phone.style.borderColor = '';
             }
+
+            if (!checkConsent(valid)) valid = false;
 
             if (valid) {
                 // Analytics conversion event (non-PII only).
