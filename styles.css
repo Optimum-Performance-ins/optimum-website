@@ -2556,10 +2556,18 @@ html:not(.intro-play) .hero-fra-link::after {
    flex row right to left, so the logo sits far right, خدماتنا next to it, and the
    actions + language toggle far left. Never add row-reverse here: it flips it back. */
 
-/* ☰ drawer (1024px and below) slides in from the right in both languages (base rules) */
+/* ☰ drawer (1024px and below) — mirrored too: it slides in from the left, the side
+   away from the ☰ and logo (which sit on the right in Arabic) */
 @media (max-width: 1024px) {
     .lang-ar .nav-links {
-        flex-direction: column;
+        right: auto;
+        left: 0;
+        transform: translateX(calc(-100% - 30px));
+        box-shadow: 5px 0 30px rgba(0, 0, 0, 0.1);
+    }
+
+    .lang-ar .nav-links.open {
+        transform: none;
     }
 }
 
