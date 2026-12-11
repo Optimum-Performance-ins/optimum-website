@@ -195,6 +195,16 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     });
 
+    // Escape closes the menu. If focus was inside it, hand it back to the ☰ button:
+    // the closed drawer is visibility: hidden, so focus left there would be lost.
+    document.addEventListener('keydown', (e) => {
+        if (e.key !== 'Escape' || !navLinks.classList.contains('open')) return;
+        const focusInMenu = navLinks.contains(document.activeElement);
+        navToggle.classList.remove('active');
+        navLinks.classList.remove('open');
+        if (focusInMenu) navToggle.focus();
+    });
+
     // --- Word-by-Word Title Reveal ---
     const initWordReveal = () => {
         document.querySelectorAll('[data-word-reveal]').forEach(title => {
