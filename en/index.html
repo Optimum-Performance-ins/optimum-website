@@ -72,7 +72,8 @@
     (function () {
         try {
             if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-            // Low-end devices skip the intro (same test as script.js isLowEnd)
+            // Low-end devices (same hardware test as script.js isLowEnd) and slow or
+            // data-saver connections skip the intro
             var c = navigator.connection || {};
             if ((navigator.deviceMemory && navigator.deviceMemory <= 2) ||
                 (navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 2) ||

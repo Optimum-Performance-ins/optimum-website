@@ -76,13 +76,13 @@
 document.addEventListener('DOMContentLoaded', () => {
 
     // --- Device Capability Detection ---
-    // Keep in sync with the pre-paint check in the <head> of both pages (it skips the intro).
+    // Hardware only: the animations this turns off cost CPU, not bandwidth. Network speed
+    // must not count here: on 3G Chrome's effectiveType estimate often dips to '2g', which
+    // used to freeze the logo marquees and carousels at random. (The pre-paint check in the
+    // <head> of both pages also skips the intro on slow / data-saver connections.)
     // deviceMemory is bucketed (0.25/0.5/1/2/4/8 GB) and Chromium-only; <= 2 GB is a budget phone.
-    const conn = navigator.connection || {};
     const isLowEnd = (navigator.deviceMemory && navigator.deviceMemory <= 2) ||
-                     (navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 2) ||
-                     conn.saveData === true ||
-                     conn.effectiveType === '2g' || conn.effectiveType === 'slow-2g';
+                     (navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 2);
 
     if (isLowEnd) {
         document.body.classList.add('low-end-device');
