@@ -2163,10 +2163,9 @@ html:not(.intro-play) .hero-fra-link::after {
     }
 
     /* Tablets / landscape phones keep "Book a Meeting" beside the language toggle, pushed
-       to the far side. margin-left works in both languages: the Arabic bar is row-reverse
-       inside RTL, so it also runs left to right. */
+       to the far side from the logo (right in English, left in the mirrored Arabic bar). */
     .nav-actions {
-        margin-left: auto;
+        margin-inline-start: auto;
     }
 
     .nav-actions .btn-outline {
@@ -2553,24 +2552,15 @@ html:not(.intro-play) .hero-fra-link::after {
     text-align: center;
 }
 
-/* Navigation RTL */
-.lang-ar .nav-container {
-    flex-direction: row-reverse;
-}
-
-.lang-ar .nav-links {
-    flex-direction: row-reverse;
-}
+/* Navigation RTL — the Arabic bar is the English bar mirrored: dir="rtl" runs every
+   flex row right to left, so the logo sits far right, خدماتنا next to it, and the
+   actions + language toggle far left. Never add row-reverse here: it flips it back. */
 
 /* ☰ drawer (1024px and below) slides in from the right in both languages (base rules) */
 @media (max-width: 1024px) {
     .lang-ar .nav-links {
         flex-direction: column;
     }
-}
-
-.lang-ar .nav-actions {
-    flex-direction: row-reverse;
 }
 
 /* Hero RTL */
