@@ -2050,6 +2050,64 @@ html:not(.intro-play) .hero-fra-link::after {
     transform: translate(2px, -2px);
 }
 
+/* --- FRA strip: complaints line ---
+   One muted sentence under the licence card, segments separated by small
+   gold dots. Phone/email live in the footer, so only the FRA escalation
+   route and the guide link appear here. */
+.fra-cx {
+    margin-top: 1.75rem;
+    text-align: center;
+}
+
+.fra-cx p {
+    margin: 0;
+    font-size: 0.88rem;
+    line-height: 1.8;
+    color: rgba(255, 255, 255, 0.7);
+}
+
+.fra-cx-dot {
+    display: inline-block;
+    width: 4px;
+    height: 4px;
+    margin: 0 0.8rem;
+    border-radius: 50%;
+    background: var(--color-accent);
+    vertical-align: middle;
+}
+
+.fra-cx a {
+    color: var(--color-white);
+    text-decoration: underline;
+    text-decoration-color: rgba(200, 150, 46, 0.6);
+    text-underline-offset: 3px;
+    transition: color var(--transition), text-decoration-color var(--transition);
+}
+
+.fra-cx a:hover,
+.fra-cx a:focus-visible {
+    color: var(--color-accent);
+    text-decoration-color: var(--color-accent);
+}
+
+.fra-cx-guide {
+    white-space: nowrap;
+}
+
+.fra-cx-guide svg {
+    vertical-align: -1px;
+    margin-inline-start: 0.3rem;
+    transition: transform var(--transition);
+}
+
+.fra-cx-guide:hover svg {
+    transform: translate(2px, -2px);
+}
+
+.lang-ar .fra-cx-guide:hover svg {
+    transform: translate(-2px, -2px);
+}
+
 /* --- Footer --- */
 .footer {
     background-color: var(--color-secondary);
@@ -2842,6 +2900,19 @@ html:not(.intro-play) .lang-ar .hero-fra-link::after {
 
     .lang-ar .fra-text {
         text-align: center;
+    }
+
+    .fra-cx p {
+        font-size: 0.86rem;
+        overflow-wrap: anywhere;
+    }
+
+    .fra-cx-seg {
+        display: block;
+    }
+
+    .fra-cx-dot {
+        display: none;
     }
 }
 
