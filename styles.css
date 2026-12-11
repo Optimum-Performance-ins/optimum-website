@@ -2160,6 +2160,60 @@ html:not(.intro-play) .hero-fra-link::after {
     .pain-grid {
         grid-template-columns: repeat(2, 1fr);
     }
+
+    /* Nav: ☰ drawer from here down. Five links + two buttons don't fit below ~1000px
+       (English) and wrapped onto two or three lines, squeezing out the logo. */
+    /* The ☰/✕ sits beside the logo, ~100–135px from the left. Keep it above the drawer
+       so it can always be seen and tapped (large text can push it further right). */
+    .nav-toggle {
+        display: flex;
+        position: relative;
+        z-index: 1002;
+    }
+
+    .nav-links {
+        position: fixed;
+        top: 0;
+        right: 0;
+        /* Stop short of the logo and ✕ (70% covered them on phones up to ~430px) */
+        width: min(300px, calc(100% - 150px));
+        height: 100vh;
+        background-color: var(--color-white);
+        flex-direction: column;
+        justify-content: center;
+        gap: 2rem;
+        padding: 2rem;
+        /* Slide with transform (composite-only) instead of `right` (layout every frame).
+           Hidden when closed so its links aren't tabbable off-screen; visibility flips
+           after the slide-out finishes. */
+        transform: translateX(calc(100% + 30px));
+        visibility: hidden;
+        transition: transform 0.4s ease, visibility 0s linear 0.4s;
+        box-shadow: -5px 0 30px rgba(0, 0, 0, 0.1);
+        z-index: 1001;
+    }
+
+    .nav-links.open {
+        transform: none;
+        visibility: visible;
+        transition: transform 0.4s ease, visibility 0s;
+    }
+
+    .nav-links a {
+        font-size: 1.1rem;
+        white-space: nowrap;
+    }
+
+    /* Tablets / landscape phones keep "Book a Meeting" beside the language toggle, pushed
+       to the far side. margin-left works in both languages: the Arabic bar is row-reverse
+       inside RTL, so it also runs left to right. */
+    .nav-actions {
+        margin-left: auto;
+    }
+
+    .nav-actions .btn-outline {
+        display: none;
+    }
 }
 
 @media (max-width: 768px) {
@@ -2196,44 +2250,9 @@ html:not(.intro-play) .hero-fra-link::after {
         min-height: 250px;
     }
 
-    /* Nav responsive */
-    .nav-toggle {
-        display: flex;
-    }
-
-    .nav-links {
-        position: fixed;
-        top: 0;
-        right: 0;
-        width: 70%;
-        max-width: 300px;
-        height: 100vh;
-        background-color: var(--color-white);
-        flex-direction: column;
-        justify-content: center;
-        gap: 2rem;
-        padding: 2rem;
-        /* Slide with transform (composite-only) instead of `right` (layout every frame).
-           Hidden when closed so its links aren't tabbable off-screen; visibility flips
-           after the slide-out finishes. */
-        transform: translateX(calc(100% + 30px));
-        visibility: hidden;
-        transition: transform 0.4s ease, visibility 0s linear 0.4s;
-        box-shadow: -5px 0 30px rgba(0, 0, 0, 0.1);
-        z-index: 1001;
-    }
-
-    .nav-links.open {
-        transform: none;
-        visibility: visible;
-        transition: transform 0.4s ease, visibility 0s;
-    }
-
-    .nav-links a {
-        font-size: 1.1rem;
-    }
-
+    /* Phones: only the language toggle stays beside ☰ (drawer rules are in the 1024px block) */
     .nav-actions {
+        margin-left: 0;
         flex-wrap: wrap;
         gap: 0.5rem;
     }
@@ -2684,6 +2703,13 @@ html:not(.intro-play) .hero-fra-link::after {
     flex-direction: row-reverse;
 }
 
+/* ☰ drawer (1024px and below) slides in from the right in both languages (base rules) */
+@media (max-width: 1024px) {
+    .lang-ar .nav-links {
+        flex-direction: column;
+    }
+}
+
 .lang-ar .nav-actions {
     flex-direction: row-reverse;
 }
@@ -2809,11 +2835,6 @@ html:not(.intro-play) .lang-ar .hero-fra-link::after {
 /* Mobile RTL overrides */
 @media (max-width: 768px) {
     .lang-ar .pain-item {
-        flex-direction: column;
-    }
-
-    /* Drawer slides in from the right in both languages (base rules) */
-    .lang-ar .nav-links {
         flex-direction: column;
     }
 
