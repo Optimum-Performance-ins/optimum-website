@@ -131,7 +131,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // --- Combined Scroll Handler (RAF-throttled) ---
     // Only sections that have a nav link, paired with it once instead of per frame
-    const navSections = [...document.querySelectorAll('section[id]')]
+    const navSections = [...document.querySelectorAll('section[id], footer[id]')]
         .map(section => ({ section, link: navLinks.querySelector(`a[href="#${section.id}"]`) }))
         .filter(s => s.link);
     let scrollTicking = false;
@@ -161,7 +161,10 @@ document.addEventListener('DOMContentLoaded', () => {
             if (!hasRO) measure();
             const scrollTop = window.scrollY;
             const probe = scrollTop + 120;
-            const current = navSections.find(s => probe >= s.top && probe < s.bottom);
+            // The footer is shorter than the viewport, so the probe never reaches it: at the very bottom, light the last link
+            const current = (docHeight > 0 && scrollTop >= docHeight - 2)
+                ? navSections[navSections.length - 1]
+                : navSections.find(s => probe >= s.top && probe < s.bottom);
 
             // Progress bar: scaleX is composite-only; animating width re-ran layout every frame
             scrollProgress.style.transform = 'scaleX(' + (docHeight > 0 ? scrollTop / docHeight : 0) + ')';
