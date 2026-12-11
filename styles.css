@@ -962,102 +962,6 @@ html:not(.intro-play) .hero-fra-link::after {
     color: #b58527;
 }
 
-/* --- Why Us --- */
-.whyus-f-bg {
-    background: var(--color-bg);
-    padding: 5rem 0;
-}
-
-.whyus-f-layout {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 4rem;
-    align-items: center;
-}
-
-.whyus-f-title {
-    font-size: 2.2rem;
-    font-weight: 700;
-    color: var(--color-secondary);
-    margin-bottom: 2.5rem;
-    line-height: 1.2;
-}
-
-.whyus-f-big-stat {
-    display: flex;
-    align-items: baseline;
-    gap: 1.25rem;
-}
-
-.whyus-f-number {
-    font-size: 6rem;
-    font-weight: 700;
-    color: var(--color-accent);
-    line-height: 1;
-}
-
-.whyus-f-label {
-    font-size: 1.1rem;
-    color: var(--color-text-muted);
-    line-height: 1.5;
-}
-
-.whyus-f-accent-line {
-    width: 60px;
-    height: 3px;
-    background: var(--color-accent);
-    margin-top: 2rem;
-}
-
-.whyus-f-cards {
-    display: flex;
-    flex-direction: column;
-    gap: 1.25rem;
-}
-
-.whyus-f-card {
-    background: transparent;
-    border: 1px solid transparent;
-    border-radius: 8px;
-    padding: 1.5rem 1.75rem;
-    transition: background 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease, transform 0.35s ease;
-}
-
-.whyus-f-card:hover {
-    background: var(--color-white);
-    border-color: var(--color-border);
-    box-shadow: 0 8px 28px rgba(0,0,0,0.08);
-    transform: translateX(6px);
-}
-
-.whyus-f-card-header {
-    display: flex;
-    align-items: center;
-    gap: 1rem;
-    margin-bottom: 0.5rem;
-}
-
-.whyus-f-card-stat {
-    font-size: 1.6rem;
-    font-weight: 700;
-    color: var(--color-accent);
-    line-height: 1;
-    flex-shrink: 0;
-}
-
-.whyus-f-card h4 {
-    font-size: 1.2rem;
-    font-weight: 700;
-    color: var(--color-accent);
-}
-
-.whyus-f-card p {
-    font-size: 0.9rem;
-    color: var(--color-text-muted);
-    line-height: 1.7;
-    padding-left: 0;
-}
-
 /* --- Process --- */
 .process-grid {
     --process-gap: 2rem;
@@ -2672,11 +2576,6 @@ html:not(.intro-play) .hero-fra-link::after {
 }
 
 /* --- Photo Layouts Responsive --- */
-@media (max-width: 1024px) {
-    .whyus-f-layout { grid-template-columns: 1fr; }
-    .whyus-f-number { font-size: 4.5rem; }
-}
-
 @media (max-width: 768px) {
     .cinematic-strip {
         height: 220px;
@@ -2704,12 +2603,6 @@ html:not(.intro-play) .hero-fra-link::after {
     .hero-photo--angled {
         clip-path: polygon(8% 0, 100% 0, 100% 100%, 0 100%);
     }
-
-    /* Why Us */
-    .whyus-f-bg { padding: 3rem 0; }
-    .whyus-f-number { font-size: 3.5rem; }
-    .whyus-f-card p { padding-left: 0; }
-    .whyus-f-title { font-size: 1.6rem; }
 }
 
 /* --- Photo Layouts RTL --- */
