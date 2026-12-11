@@ -772,6 +772,13 @@
                         <label for="message">Message <span class="optional">(optional)</span></label>
                         <textarea id="message" name="message" rows="4" placeholder="Tell us about your insurance needs..."></textarea>
                     </div>
+                    <div class="form-group form-consent">
+                        <label class="check-option">
+                            <input type="checkbox" id="quoteConsent" name="consent" required aria-describedby="quoteConsent-error">
+                            <span>I agree to Optimum Performance contacting me about my request, and to my details being used for that purpose only. <span class="required" aria-label="required">*</span></span>
+                        </label>
+                        <span class="form-error" id="quoteConsent-error" role="alert" aria-live="polite">Please give your consent before sending the request</span>
+                    </div>
                     <button type="submit" class="btn btn-primary btn-lg btn-full">Request a Quote</button>
                 </form>
                 <div class="form-sidebar" id="meeting">
@@ -794,6 +801,13 @@
                                     <option value="afternoon">Afternoon (12PM - 4PM)</option>
                                     <option value="evening">Evening (4PM - 7PM)</option>
                                 </select>
+                            </div>
+                            <div class="form-group form-consent">
+                                <label class="check-option">
+                                    <input type="checkbox" id="meetingConsent" name="meetingConsent" required aria-describedby="meetingConsent-error">
+                                    <span>I agree to Optimum Performance contacting me to arrange the meeting, and to my details being used for that purpose only. <span class="required" aria-label="required">*</span></span>
+                                </label>
+                                <span class="form-error" id="meetingConsent-error" role="alert" aria-live="polite">Please give your consent before booking the meeting</span>
                             </div>
                             <button type="button" class="btn btn-accent btn-full" id="meetingBtn">Book a Meeting</button>
                         </div>

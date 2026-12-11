@@ -768,6 +768,13 @@
                         <label for="message">رسالة <span class="optional">(اختياري)</span></label>
                         <textarea id="message" name="message" rows="4" placeholder="أخبرنا عن احتياجاتك التأمينية..."></textarea>
                     </div>
+                    <div class="form-group form-consent">
+                        <label class="check-option">
+                            <input type="checkbox" id="quoteConsent" name="consent" required aria-describedby="quoteConsent-error">
+                            <span>أوافق على أن تتواصل معي أوبتيموم بيرفورمانس بخصوص طلبي، وعلى استخدام بياناتي لهذا الغرض فقط. <span class="required" aria-label="مطلوب">*</span></span>
+                        </label>
+                        <span class="form-error" id="quoteConsent-error" role="alert" aria-live="polite">يرجى الموافقة قبل إرسال الطلب</span>
+                    </div>
                     <button type="submit" class="btn btn-primary btn-lg btn-full">طلب عرض سعر</button>
                 </form>
                 <div class="form-sidebar" id="meeting">
@@ -790,6 +797,13 @@
                                     <option value="afternoon">ظهراً (12م - 4م)</option>
                                     <option value="evening">مساءً (4م - 7م)</option>
                                 </select>
+                            </div>
+                            <div class="form-group form-consent">
+                                <label class="check-option">
+                                    <input type="checkbox" id="meetingConsent" name="meetingConsent" required aria-describedby="meetingConsent-error">
+                                    <span>أوافق على أن تتواصل معي أوبتيموم بيرفورمانس لترتيب الاجتماع، وعلى استخدام بياناتي لهذا الغرض فقط. <span class="required" aria-label="مطلوب">*</span></span>
+                                </label>
+                                <span class="form-error" id="meetingConsent-error" role="alert" aria-live="polite">يرجى الموافقة قبل حجز الاجتماع</span>
                             </div>
                             <button type="button" class="btn btn-accent btn-full" id="meetingBtn">حجز اجتماع</button>
                         </div>

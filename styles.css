@@ -1410,6 +1410,65 @@ html:not(.intro-play) .hero-fra-link::after {
     display: block;
 }
 
+/* Consent check: must be ticked before a quote request or meeting is sent */
+.form-group .check-option {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.6rem;
+    font-size: 0.85rem;
+    font-weight: 400;
+    line-height: 1.55;
+    color: var(--color-text-muted);
+    cursor: pointer;
+}
+
+.form-group .check-option input[type="checkbox"] {
+    appearance: none;
+    -webkit-appearance: none;
+    width: 1rem;
+    height: 1rem;
+    margin: 0.2em 0 0;
+    padding: 0;
+    border: 1.5px solid #8a94a3;
+    border-radius: 3px;
+    background: var(--color-white);
+    cursor: pointer;
+    position: relative;
+    flex-shrink: 0;
+    transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+/* tick: an L rotated 45deg */
+.form-group .check-option input[type="checkbox"]::after {
+    content: '';
+    position: absolute;
+    left: 50%;
+    top: 45%;
+    width: 0.3rem;
+    height: 0.55rem;
+    border: solid var(--color-white);
+    border-width: 0 2px 2px 0;
+    transform: translate(-50%, -50%) rotate(45deg) scale(0);
+    transition: transform 0.15s ease;
+}
+
+.form-group .check-option:hover input[type="checkbox"],
+.form-group .check-option input[type="checkbox"]:checked {
+    border-color: var(--color-primary);
+}
+
+.form-group .check-option input[type="checkbox"]:checked {
+    background: var(--color-primary);
+}
+
+.form-group .check-option input[type="checkbox"]:checked::after {
+    transform: translate(-50%, -50%) rotate(45deg) scale(1);
+}
+
+.form-group.error .check-option input[type="checkbox"] {
+    border-color: #c0392b;
+}
+
 /* Meeting sidebar */
 .form-sidebar {
     display: flex;
@@ -1505,10 +1564,38 @@ html:not(.intro-play) .hero-fra-link::after {
     border-color: var(--color-white);
 }
 
+.quote-form .form-group .check-option {
+    color: rgba(255, 255, 255, 0.85);
+}
+
+.quote-form .form-group .check-option input[type="checkbox"] {
+    background: transparent;
+    border-color: rgba(255, 255, 255, 0.7);
+}
+
+.quote-form .form-group .check-option:hover input[type="checkbox"],
+.quote-form .form-group .check-option input[type="checkbox"]:checked {
+    border-color: var(--color-white);
+}
+
+.quote-form .form-group .check-option input[type="checkbox"]:checked {
+    background: var(--color-white);
+}
+
+.quote-form .form-group .check-option input[type="checkbox"]::after {
+    border-color: var(--color-primary);
+}
+
+/* the default navy focus outline disappears on the navy panel */
+.quote-form .form-group .check-option input[type="checkbox"]:focus-visible {
+    outline-color: var(--color-white);
+}
+
 .quote-form .form-group.error input,
 .quote-form .form-group.error select,
 .quote-form .form-group.error textarea,
-.quote-form .form-group.error .radio-option input[type="radio"] {
+.quote-form .form-group.error .radio-option input[type="radio"],
+.quote-form .form-group.error .check-option input[type="checkbox"] {
     border-color: #ff9a8f;
 }
 

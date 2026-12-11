@@ -761,6 +761,12 @@ document.addEventListener('DOMContentLoaded', () => {
                 isValid = false;
             }
 
+            const quoteConsent = document.getElementById('quoteConsent');
+            if (quoteConsent && !quoteConsent.checked) {
+                quoteConsent.closest('.form-group').classList.add('error');
+                isValid = false;
+            }
+
             if (isValid) {
                 // Analytics conversion event (non-PII only).
                 // NOTE: email submission is not wired yet — this currently fires on the
@@ -783,6 +789,14 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
+    // Ticking a consent box clears its error straight away
+    ['quoteConsent', 'meetingConsent'].forEach(id => {
+        const box = document.getElementById(id);
+        if (box) box.addEventListener('change', () => {
+            if (box.checked) box.closest('.form-group').classList.remove('error');
+        });
+    });
+
     // --- Meeting Form ---
     const meetingBtn = document.getElementById('meetingBtn');
     if (meetingBtn) {
@@ -804,6 +818,13 @@ document.addEventListener('DOMContentLoaded', () => {
                 valid = false;
             } else {
                 phone.style.borderColor = '';
+            }
+
+            const meetingConsent = document.getElementById('meetingConsent');
+            if (meetingConsent) {
+                const consentGroup = meetingConsent.closest('.form-group');
+                consentGroup.classList.toggle('error', !meetingConsent.checked);
+                if (!meetingConsent.checked) valid = false;
             }
 
             if (valid) {
