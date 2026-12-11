@@ -88,6 +88,31 @@ document.addEventListener('DOMContentLoaded', () => {
         document.body.classList.add('low-end-device');
     }
 
+    // --- Photo backgrounds: show only once fully loaded ---
+    // The "25+ years" strip and the stats section use CSS background photos. .bg-pending
+    // keeps their navy overlay opaque (styles.css) until the photo has downloaded and
+    // decoded, then the overlay fades back to its tint. The URL is read from the computed
+    // style so the phone/desktop media queries still pick the file. Loading starts when the
+    // section is ~1000px away, as the browser would; on error the section just stays navy.
+    const photoSections = [...document.querySelectorAll('.cinematic-strip--parallax, .section--parallax')];
+    const photoObserver = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+            if (!entry.isIntersecting) return;
+            photoObserver.unobserve(entry.target);
+            const section = entry.target;
+            const match = /url\(["']?(.*?)["']?\)/.exec(getComputedStyle(section).backgroundImage);
+            if (!match) { section.classList.remove('bg-pending'); return; }
+            const img = new Image();
+            const show = () => section.classList.remove('bg-pending');
+            img.onload = () => (img.decode ? img.decode().catch(() => {}) : Promise.resolve()).then(show);
+            img.src = match[1];
+        });
+    }, { rootMargin: '1000px 0px' });
+    photoSections.forEach((section) => {
+        section.classList.add('bg-pending');
+        photoObserver.observe(section);
+    });
+
     const navbar = document.getElementById('navbar');
     const navToggle = document.getElementById('navToggle');
     const navLinks = document.getElementById('navLinks');

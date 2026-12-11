@@ -2540,6 +2540,23 @@ html:not(.intro-play) .hero-fra-link::after {
     z-index: 1;
 }
 
+/* Photo backgrounds appear only once fully loaded: script.js adds .bg-pending until the
+   photo has downloaded and decoded. Meanwhile the navy overlay is opaque (text stays
+   readable), then it fades to its usual tint, so a slow connection never shows the photo
+   painting in strips. Without JS the photo shows as before. */
+.cinematic-overlay,
+.section--parallax::before {
+    transition: background-color 0.6s ease;
+}
+
+.cinematic-strip--parallax.bg-pending .cinematic-overlay {
+    background-color: rgb(15, 31, 60);
+}
+
+.section--parallax.bg-pending::before {
+    background-color: rgb(26, 58, 92);
+}
+
 /* --- Testimonial Accent Photos --- */
 .testimonial-accent-photo {
     position: absolute;
