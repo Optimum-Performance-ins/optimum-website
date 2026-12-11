@@ -1356,9 +1356,11 @@ html:not(.intro-play) .hero-fra-link::after {
 }
 
 /* --- Quote Form --- */
+/* minmax(0, …): a column may shrink below its content's natural width instead of pushing
+   the meeting card out of the navy panel (landscape phones, large browser text) */
 .form-grid {
     display: grid;
-    grid-template-columns: 1.5fr 1fr;
+    grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
     gap: 3rem;
     align-items: start;
 }
@@ -1371,7 +1373,7 @@ html:not(.intro-play) .hero-fra-link::after {
 
 .form-row {
     display: grid;
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     gap: 1.25rem;
 }
 
