@@ -200,31 +200,47 @@ document.addEventListener('DOMContentLoaded', () => {
     initWordReveal();
 
     // --- Staggered Reveal Animations ---
+    const revealNow = (el) => {
+        el.querySelectorAll('.word').forEach(word => {
+            word.classList.add('word-visible');
+        });
+
+        if (el.classList.contains('stagger')) {
+            const parent = el.parentElement;
+            const staggerChildren = parent.querySelectorAll('.stagger');
+            staggerChildren.forEach((child, i) => {
+                setTimeout(() => {
+                    child.classList.add('visible');
+                }, i * 100);
+            });
+            staggerChildren.forEach(child => revealObserver.unobserve(child));
+        } else {
+            const delay = parseInt(el.dataset.delay) || 0;
+            setTimeout(() => {
+                el.classList.add('visible');
+            }, delay);
+            revealObserver.unobserve(el);
+        }
+    };
+
+    // An element already on screen when observation starts is shown at once, not left
+    // waiting for a scroll. The trigger line sits 60px above the fold and the pre-reveal
+    // translateY pushes the box further down, so content in a band that only peeks in under
+    // the hero (the pain strip at 100% zoom) would otherwise stay invisible. Measured at rest,
+    // without that translate.
+    const seenByReveal = new WeakSet();
+    const onScreenAtRest = ({ target, boundingClientRect: r }) => {
+        if (!r.height) return false;                      // hidden (e.g. inactive tab)
+        const shift = new DOMMatrixReadOnly(getComputedStyle(target).transform).m42;
+        return r.top - shift < window.innerHeight && r.bottom - shift > 0;
+    };
+
     const revealObserver = new IntersectionObserver((entries) => {
         entries.forEach(entry => {
-            if (entry.isIntersecting) {
-                const el = entry.target;
-
-                el.querySelectorAll('.word').forEach(word => {
-                    word.classList.add('word-visible');
-                });
-
-                if (el.classList.contains('stagger')) {
-                    const parent = el.parentElement;
-                    const staggerChildren = parent.querySelectorAll('.stagger');
-                    staggerChildren.forEach((child, i) => {
-                        setTimeout(() => {
-                            child.classList.add('visible');
-                        }, i * 100);
-                    });
-                    staggerChildren.forEach(child => revealObserver.unobserve(child));
-                } else {
-                    const delay = parseInt(el.dataset.delay) || 0;
-                    setTimeout(() => {
-                        el.classList.add('visible');
-                    }, delay);
-                    revealObserver.unobserve(el);
-                }
+            const first = !seenByReveal.has(entry.target);
+            seenByReveal.add(entry.target);
+            if (entry.isIntersecting || (first && onScreenAtRest(entry))) {
+                revealNow(entry.target);
             }
         });
     }, {
