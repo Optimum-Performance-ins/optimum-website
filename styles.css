@@ -2207,9 +2207,9 @@ html:not(.intro-play) .hero-fra-link::after {
         min-height: 250px;
     }
 
-    /* Phones: only the language toggle stays beside ☰ (drawer rules are in the 1024px block) */
+    /* Phones: only the language toggle is left, still pushed to the far end from the logo
+       (the 1024px block's margin-inline-start: auto) in both languages */
     .nav-actions {
-        margin-left: 0;
         flex-wrap: wrap;
         gap: 0.5rem;
     }
