@@ -665,6 +665,8 @@ html:not(.intro-play) .hero-fra-link::after {
     height: 100%;
     min-height: 400px;
     object-fit: cover;
+    /* When the box is narrower than the photo (tablets), keep the felucca on the left */
+    object-position: 25% 50%;
     border-radius: 8px;
     box-shadow: 0 8px 32px rgba(15, 31, 60, 0.15);
 }
@@ -2420,61 +2422,6 @@ html:not(.intro-play) .hero-fra-link::after {
     clip-path: polygon(12% 0, 100% 0, 100% 100%, 0 100%);
 }
 
-/* --- Cinematic Strip --- */
-.cinematic-strip {
-    position: relative;
-    height: 300px;
-    overflow: hidden;
-}
-
-.cinematic-strip--parallax {
-    background-image: url('static/factory_sunset.jpeg');
-    background-size: cover;
-    background-position: center;
-    background-attachment: fixed;
-}
-
-.cinematic-overlay {
-    position: absolute;
-    inset: 0;
-    background: rgba(15, 31, 60, 0.82);
-    z-index: 0;
-}
-
-.cinematic-strip .container {
-    position: relative;
-    z-index: 1;
-    height: 100%;
-}
-
-.cinematic-content {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    height: 100%;
-    text-align: center;
-    gap: 0.5rem;
-}
-
-.cinematic-stat {
-    font-size: 4.5rem;
-    font-weight: 800;
-    color: var(--color-accent);
-    line-height: 1;
-}
-
-.cinematic-text {
-    font-size: 1.8rem;
-    font-weight: 600;
-    color: rgba(255, 255, 255, 0.95);
-    font-style: italic;
-    max-width: 500px;
-    letter-spacing: 0.05em;
-    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
-}
-
-
 /* --- Stats Parallax Background --- */
 .section--parallax {
     background-size: cover;
@@ -2483,7 +2430,7 @@ html:not(.intro-play) .hero-fra-link::after {
 }
 
 #stats {
-    background-image: url('static/vecteezy_anchored-container-ship-in-port-in-roadstead-in-vladivostok_2030246.jpg');
+    background-image: url('static/factory_sunset.jpeg');
 }
 
 /* Phones and portrait tablets get copies sized for their screens (sizes are 2-3x the
@@ -2491,15 +2438,6 @@ html:not(.intro-play) .hero-fra-link::after {
    this stylesheet, so one rule serves both the AR and EN pages. */
 @media (max-width: 768px) {
     #stats {
-        background-image: url('static/stats-ship-1200.webp');            /* 122 KB vs 446 KB */
-        /* Phones can't pin the background (attachment falls back to scroll), so "cover"
-           would shrink the whole photo into the short strip: sky, hills, tiny ship.
-           Zoom in on the ship instead, matching the crop desktop shows. */
-        background-size: auto 250%;
-        background-position: 62% 58%;
-    }
-
-    .cinematic-strip--parallax {
         background-image: url('static/factory-sunset-1600.webp');        /* 26 KB vs 188 KB */
     }
 }
@@ -2521,13 +2459,8 @@ html:not(.intro-play) .hero-fra-link::after {
    photo has downloaded and decoded. Meanwhile the navy overlay is opaque (text stays
    readable), then it fades to its usual tint, so a slow connection never shows the photo
    painting in strips. Without JS the photo shows as before. */
-.cinematic-overlay,
 .section--parallax::before {
     transition: background-color 0.6s ease;
-}
-
-.cinematic-strip--parallax.bg-pending .cinematic-overlay {
-    background-color: rgb(15, 31, 60);
 }
 
 .section--parallax.bg-pending::before {
@@ -2577,22 +2510,7 @@ html:not(.intro-play) .hero-fra-link::after {
 
 /* --- Photo Layouts Responsive --- */
 @media (max-width: 768px) {
-    .cinematic-strip {
-        height: 220px;
-    }
-
-    .cinematic-stat {
-        font-size: 3rem;
-    }
-
-    .cinematic-text {
-        font-size: 1.3rem;
-        font-weight: 600;
-        padding: 0 1rem;
-    }
-
-    .section--parallax,
-    .cinematic-strip--parallax {
+    .section--parallax {
         background-attachment: scroll;
     }
 
@@ -2606,10 +2524,6 @@ html:not(.intro-play) .hero-fra-link::after {
 }
 
 /* --- Photo Layouts RTL --- */
-.lang-ar .cinematic-content {
-    direction: rtl;
-}
-
 .lang-ar .testimonial-accent-photo--1 {
     right: auto;
     left: 3rem;
@@ -2700,22 +2614,11 @@ html:not(.intro-play) .lang-ar .hero-fra-link::after {
 
 /* Arabic: tracking breaks letter joining, and synthetic italic looks broken */
 .lang-ar .stat-label,
-.lang-ar .cinematic-text,
 .lang-ar .btn,
 .lang-ar .fra-reglabel,
 .lang-ar .fra-label,
 .lang-ar .fra-authority {
     letter-spacing: 0;
-}
-
-.lang-ar .cinematic-text {
-    font-style: normal;
-}
-
-/* Keep the "+" before the number (bidi otherwise moves it after) */
-.lang-ar .cinematic-stat {
-    direction: ltr;
-    unicode-bidi: isolate;
 }
 
 /* Stat dividers sit on the trailing edge, which is the left in RTL */
@@ -2871,8 +2774,7 @@ html:not(.intro-play) .lang-ar .hero-fra-link::after {
 }
 
 /* Fixed backgrounds repaint the whole section on every scroll frame */
-.low-end-device .section--parallax,
-.low-end-device .cinematic-strip--parallax {
+.low-end-device .section--parallax {
     background-attachment: scroll;
 }
 

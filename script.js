@@ -89,12 +89,12 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     // --- Photo backgrounds: show only once fully loaded ---
-    // The "25+ years" strip and the stats section use CSS background photos. .bg-pending
+    // The stats section uses a CSS background photo. .bg-pending
     // keeps their navy overlay opaque (styles.css) until the photo has downloaded and
     // decoded, then the overlay fades back to its tint. The URL is read from the computed
     // style so the phone/desktop media queries still pick the file. Loading starts when the
     // section is ~1000px away, as the browser would; on error the section just stays navy.
-    const photoSections = [...document.querySelectorAll('.cinematic-strip--parallax, .section--parallax')];
+    const photoSections = [...document.querySelectorAll('.section--parallax')];
     const photoObserver = new IntersectionObserver((entries) => {
         entries.forEach((entry) => {
             if (!entry.isIntersecting) return;
