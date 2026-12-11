@@ -1733,6 +1733,11 @@ html:not(.intro-play) .hero-fra-link::after {
     filter: none;
 }
 
+/* Insurance partners show in full colour (client strips stay greyscale) */
+#partners .logo-cell img {
+    filter: none;
+}
+
 @keyframes logo-scroll {
     from { transform: translateX(0); }
     to { transform: translateX(-50%); }
