@@ -394,6 +394,22 @@ document.addEventListener('DOMContentLoaded', () => {
         loopers.forEach(el => loopObserver.observe(el));
     }
 
+    // --- Preload marquee logos ---
+    // loading="lazy" respects the marquee's overflow clip, so each logo would only start
+    // downloading as it slides into the visible strip and arrive as a blank gap. Once a strip
+    // nears the viewport, load all of its logos at once (they are small WebPs).
+    const marquees = document.querySelectorAll('.logo-marquee');
+    if (marquees.length && 'IntersectionObserver' in window) {
+        const preloadObserver = new IntersectionObserver((entries, obs) => {
+            entries.forEach(entry => {
+                if (!entry.isIntersecting) return;
+                entry.target.querySelectorAll('img[loading="lazy"]').forEach(img => { img.loading = 'eager'; });
+                obs.unobserve(entry.target);
+            });
+        }, { rootMargin: '800px 0px' });
+        marquees.forEach(el => preloadObserver.observe(el));
+    }
+
     // --- Carousels (testimonials, services) ---
     // Endless loop: a full set of cloned cards sits on each side of the real ones. Native
     // scroll-snap does the sliding (and touch swipe); once a scroll settles inside a clone
