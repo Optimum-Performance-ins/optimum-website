@@ -855,3 +855,58 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
 });
+
+// --- Cookie consent ---
+// Consent Mode v2 defaults (all denied) and the replay of a saved choice run in <head>,
+// before GTM. Here the banner saves a new choice and the footer link reopens it.
+(function initConsent() {
+    const banner = document.getElementById('cookieBanner');
+    if (!banner) return;
+    const root = document.documentElement;
+    let opener = null;
+
+    // Declining after an earlier accept: clear the Google cookies already set
+    const clearGoogleCookies = () => {
+        const host = location.hostname;
+        document.cookie.split(';').forEach(pair => {
+            const name = pair.split('=')[0].trim();
+            if (!/^(_ga|_gid|_gat|_gcl)/.test(name)) return;
+            [host, '.' + host, '.' + host.replace(/^www\./, '')].forEach(domain => {
+                document.cookie = `${name}=; Max-Age=0; path=/; domain=${domain}`;
+            });
+            document.cookie = `${name}=; Max-Age=0; path=/`;
+        });
+    };
+
+    const save = (choice) => {
+        try {
+            localStorage.setItem('op-consent', JSON.stringify({ v: 1, choice, ts: Date.now() }));
+        } catch (e) { /* private mode: the choice holds for this page view only */ }
+        if (typeof window.gtag === 'function') {
+            window.gtag('consent', 'update', {
+                ad_storage: choice,
+                ad_user_data: choice,
+                ad_personalization: choice,
+                analytics_storage: choice
+            });
+        }
+        window.dataLayer = window.dataLayer || [];
+        window.dataLayer.push({ event: 'consent_update', consent_choice: choice });
+        if (choice === 'denied') clearGoogleCookies();
+        root.classList.remove('consent-pending');
+        if (opener) { opener.focus(); opener = null; }
+    };
+
+    banner.addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-consent]');
+        if (btn) save(btn.dataset.consent === 'granted' ? 'granted' : 'denied');
+    });
+
+    document.querySelectorAll('[data-consent-open]').forEach(btn => {
+        btn.addEventListener('click', () => {
+            opener = btn;
+            root.classList.add('consent-pending');
+            banner.querySelector('[data-consent]').focus();
+        });
+    });
+})();

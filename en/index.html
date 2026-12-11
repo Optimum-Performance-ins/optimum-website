@@ -5,6 +5,33 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <!-- Content Security Policy (clickjacking via frame-ancestors must be set as an HTTP header by the host — meta CSP cannot enforce it) -->
     <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://www.google-analytics.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://www.googletagmanager.com https://www.google-analytics.com; font-src 'self'; connect-src 'self' https://www.googletagmanager.com https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com https://api.web3forms.com; frame-src https://www.googletagmanager.com; object-src 'none'; base-uri 'self'; form-action 'self' https://api.web3forms.com">
+    <!-- Google Consent Mode v2 — must run before GTM. Analytics and ad storage stay denied
+         until the visitor accepts the cookie banner; a saved choice is replayed on every visit. -->
+    <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('consent', 'default', {
+        ad_storage: 'denied',
+        ad_user_data: 'denied',
+        ad_personalization: 'denied',
+        analytics_storage: 'denied',
+        functionality_storage: 'granted',
+        security_storage: 'granted',
+        wait_for_update: 500
+    });
+    gtag('set', 'ads_data_redaction', true);
+    (function () {
+        var c = null;
+        try { c = JSON.parse(localStorage.getItem('op-consent')); } catch (e) { /* no storage */ }
+        // A choice is kept for 12 months, then the banner asks again
+        if (c && c.v === 1 && Date.now() - c.ts < 365 * 864e5) {
+            var s = c.choice === 'granted' ? 'granted' : 'denied';
+            gtag('consent', 'update', { ad_storage: s, ad_user_data: s, ad_personalization: s, analytics_storage: s });
+        } else {
+            document.documentElement.classList.add('consent-pending');
+        }
+    })();
+    </script>
     <!-- Google Tag Manager -->
     <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
     new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
@@ -266,6 +293,15 @@
 
     <!-- Skip Navigation Link -->
     <a href="#main-content" class="skip-link">Skip to main content</a>
+
+    <!-- Cookie consent: shown while <html> has .consent-pending (set in <head>); script.js saves the choice -->
+    <div class="cookie-banner" id="cookieBanner" role="region" aria-label="Cookie consent">
+        <p class="cookie-banner-text">We’d like to use cookies to understand how visitors use this site and to measure our advertising. None are set unless you accept.</p>
+        <div class="cookie-banner-actions">
+            <button type="button" class="btn btn-sm btn-outline" data-consent="denied">Decline</button>
+            <button type="button" class="btn btn-sm btn-primary" data-consent="granted">Accept</button>
+        </div>
+    </div>
 
     <!-- Scroll Progress -->
     <div class="scroll-progress" id="scrollProgress"></div>
@@ -1057,6 +1093,7 @@
             <div class="footer-bottom">
                 <p>&copy; 2026 Optimum Performance. All rights reserved.</p>
                 <p class="footer-regulatory">Optimum Performance is authorized and regulated by The Financial Regulatory Authority (FRA), Registration No. 91.</p>
+                <p class="footer-cookie"><button type="button" class="footer-cookie-btn" data-consent-open>Cookie settings</button></p>
             </div>
         </div>
     </footer>
