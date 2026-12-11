@@ -894,7 +894,9 @@ document.addEventListener('DOMContentLoaded', () => {
         window.dataLayer.push({ event: 'consent_update', consent_choice: choice });
         if (choice === 'denied') clearGoogleCookies();
         root.classList.remove('consent-pending');
-        if (opener) { opener.focus(); opener = null; }
+        // Hand focus back to the footer link for keyboard users, without scrolling the
+        // page down to it (the visitor may have scrolled away while the banner was open)
+        if (opener) { opener.focus({ preventScroll: true }); opener = null; }
     };
 
     banner.addEventListener('click', (e) => {
