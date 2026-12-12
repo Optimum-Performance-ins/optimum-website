@@ -766,8 +766,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 // NOTE: email submission is not wired yet — this currently fires on the
                 // client-side success. When the Web3Forms fetch is added, MOVE this push
                 // into the fetch success callback so it only fires on a real submission.
-                window.dataLayer = window.dataLayer || [];
-                window.dataLayer.push({
+                pushEvent({
                     event: 'quote_form_submit',
                     insurance_type: insuranceType.value,
                     client_type: clientTypeChecked ? clientTypeChecked.value : ''
@@ -829,8 +828,7 @@ document.addEventListener('DOMContentLoaded', () => {
             if (valid) {
                 // Analytics conversion event (non-PII only).
                 // NOTE: relocate into the real submission callback when email is wired (see quote form above).
-                window.dataLayer = window.dataLayer || [];
-                window.dataLayer.push({ event: 'meeting_form_submit' });
+                pushEvent({ event: 'meeting_form_submit' });
 
                 document.querySelector('.form-grid').style.display = 'none';
                 formSuccess.classList.add('show');
@@ -866,9 +864,14 @@ document.addEventListener('DOMContentLoaded', () => {
 // Forms: form_start { form_id } once per form, form_error { form_id, error_field } per
 //   field that fails validation (pushed from the validation code above).
 // Sections: data-track-view="<id>" sends section_view { section_id } once per page view.
+// GTM keeps every value pushed until it is overwritten, so a later event would inherit the
+// previous event's button_id etc. Each push resets the parameters it doesn't use
+// (undefined values are left out of the GA4 hit).
+const EVENT_PARAMS = ['button_id', 'button_text', 'client_type', 'form_id', 'error_field', 'section_id', 'insurance_type'];
 function pushEvent(data) {
+    const cleared = Object.fromEntries(EVENT_PARAMS.map(key => [key, undefined]));
     window.dataLayer = window.dataLayer || [];
-    window.dataLayer.push(Object.assign(data, { page_language: document.documentElement.lang || 'en' }));
+    window.dataLayer.push(Object.assign(cleared, data, { page_language: document.documentElement.lang || 'en' }));
 }
 
 // Capture phase: runs before the page's own handlers (so it reads the state before the
