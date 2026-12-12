@@ -1410,6 +1410,21 @@ html:not(.intro-play) .hero-fra-link::after {
     display: block;
 }
 
+/* Shown under the button when a submission could not be sent */
+.form-send-error {
+    margin-top: 0.75rem;
+    font-size: 0.875rem;
+    color: #c0392b;
+}
+
+.form-send-error:empty {
+    display: none;
+}
+
+.quote-form .form-send-error {
+    color: #ff9a8f;
+}
+
 /* Consent check: must be ticked before a quote request or meeting is sent */
 .form-group .check-option {
     display: flex;

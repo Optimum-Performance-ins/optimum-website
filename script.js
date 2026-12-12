@@ -699,12 +699,51 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     });
 
+    // --- Form sending (Web3Forms) ---
+    // The access key decides which inbox gets the submissions and is meant to be public.
+    // Testing: register the key to the test inbox. Go-live: swap in one for hello@op-eg.com.
+    const WEB3FORMS_KEY = 'a9eb45d6-567c-4ccb-9d54-37d6aa2ee3fc';
+    const sendErrorText = document.documentElement.lang === 'ar'
+        ? 'تعذر إرسال طلبك. حاول مرة أخرى أو راسلنا على hello@op-eg.com'
+        : "We couldn't send your request. Please try again, or email us at hello@op-eg.com";
+
+    // Sends one form; resolves true only if Web3Forms accepted it. On failure the form
+    // stays as typed and an error appears under the button.
+    async function sendForm(button, fields) {
+        let error = button.parentElement.querySelector('.form-send-error');
+        if (!error) {
+            error = document.createElement('p');
+            error.className = 'form-send-error';
+            error.setAttribute('role', 'alert');
+            button.after(error);
+        }
+        error.textContent = '';
+        button.disabled = true;
+        try {
+            const response = await fetch('https://api.web3forms.com/submit', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+                body: JSON.stringify({ access_key: WEB3FORMS_KEY, page_language: document.documentElement.lang, ...fields })
+            });
+            const result = await response.json();
+            if (!result.success) throw new Error(result.message);
+            return true;
+        } catch (e) {
+            error.textContent = sendErrorText;
+            return false;
+        } finally {
+            button.disabled = false;
+        }
+    }
+
+    const selectedText = (select) => select.options[select.selectedIndex].text;
+
     // --- Form Validation ---
     const quoteForm = document.getElementById('quoteForm');
     const formSuccess = document.getElementById('formSuccess');
 
     if (quoteForm) {
-        quoteForm.addEventListener('submit', (e) => {
+        quoteForm.addEventListener('submit', async (e) => {
             e.preventDefault();
             let isValid = true;
             const errors = [];
@@ -762,10 +801,18 @@ document.addEventListener('DOMContentLoaded', () => {
             errors.forEach(field => pushEvent({ event: 'form_error', form_id: 'quote', error_field: field }));
 
             if (isValid) {
-                // Analytics conversion event (non-PII only).
-                // NOTE: email submission is not wired yet — this currently fires on the
-                // client-side success. When the Web3Forms fetch is added, MOVE this push
-                // into the fetch success callback so it only fires on a real submission.
+                const sent = await sendForm(quoteForm.querySelector('[type="submit"]'), {
+                    subject: 'New quote request - website',
+                    name: fullName.value.trim(),
+                    email: email.value.trim(),
+                    phone: phone.value.trim(),
+                    client_type: clientTypeChecked.value,
+                    insurance_type: selectedText(insuranceType),
+                    message: document.getElementById('message').value.trim()
+                });
+                if (!sent) return;
+
+                // Analytics conversion event (non-PII only), real submissions only
                 pushEvent({
                     event: 'quote_form_submit',
                     insurance_type: insuranceType.value,
@@ -793,7 +840,7 @@ document.addEventListener('DOMContentLoaded', () => {
     // --- Meeting Form ---
     const meetingBtn = document.getElementById('meetingBtn');
     if (meetingBtn) {
-        meetingBtn.addEventListener('click', () => {
+        meetingBtn.addEventListener('click', async () => {
             const name = document.getElementById('meetingName');
             const phone = document.getElementById('meetingPhone');
 
@@ -826,8 +873,15 @@ document.addEventListener('DOMContentLoaded', () => {
             errors.forEach(field => pushEvent({ event: 'form_error', form_id: 'meeting', error_field: field }));
 
             if (valid) {
-                // Analytics conversion event (non-PII only).
-                // NOTE: relocate into the real submission callback when email is wired (see quote form above).
+                const sent = await sendForm(meetingBtn, {
+                    subject: 'New meeting request - website',
+                    name: name.value.trim(),
+                    phone: phone.value.trim(),
+                    preferred_time: selectedText(document.getElementById('meetingTime'))
+                });
+                if (!sent) return;
+
+                // Analytics conversion event (non-PII only), real submissions only
                 pushEvent({ event: 'meeting_form_submit' });
 
                 document.querySelector('.form-grid').style.display = 'none';
