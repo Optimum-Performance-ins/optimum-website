@@ -587,14 +587,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
             const serviceValue = card.dataset.service;
             const clientType = card.dataset.clientType; // 'individual' or 'corporate'
-
-            // Analytics: which service drives quote intent (non-PII)
-            window.dataLayer = window.dataLayer || [];
-            window.dataLayer.push({
-                event: 'service_card_quote_click',
-                service: serviceValue,
-                client_type: clientType
-            });
+            // (analytics: the card's data-track attributes report service_card_click)
 
             // 1. Select client type radio
             const radio = document.querySelector(`input[name="clientType"][value="${clientType}"]`);
@@ -620,15 +613,6 @@ document.addEventListener('DOMContentLoaded', () => {
             }
         });
     });
-
-    // --- WhatsApp float → analytics ---
-    const whatsappFloat = document.querySelector('.whatsapp-float');
-    if (whatsappFloat) {
-        whatsappFloat.addEventListener('click', () => {
-            window.dataLayer = window.dataLayer || [];
-            window.dataLayer.push({ event: 'whatsapp_click' });
-        });
-    }
 
     // --- Dynamic Insurance Type Dropdown ---
     const clientTypeRadios = document.querySelectorAll('input[name="clientType"]');
@@ -723,6 +707,7 @@ document.addEventListener('DOMContentLoaded', () => {
         quoteForm.addEventListener('submit', (e) => {
             e.preventDefault();
             let isValid = true;
+            const errors = [];
 
             // Clear previous errors
             quoteForm.querySelectorAll('.form-group').forEach(group => {
@@ -733,6 +718,7 @@ document.addEventListener('DOMContentLoaded', () => {
             const fullName = document.getElementById('fullName');
             if (!fullName.value.trim()) {
                 fullName.closest('.form-group').classList.add('error');
+                errors.push('full_name');
                 isValid = false;
             }
 
@@ -740,32 +726,40 @@ document.addEventListener('DOMContentLoaded', () => {
             const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
             if (!emailRegex.test(email.value.trim())) {
                 email.closest('.form-group').classList.add('error');
+                errors.push('email');
                 isValid = false;
             }
 
             const phone = document.getElementById('phone');
             if (!phone.value.trim()) {
                 phone.closest('.form-group').classList.add('error');
+                errors.push('phone');
                 isValid = false;
             }
 
             const clientTypeChecked = document.querySelector('input[name="clientType"]:checked');
             if (!clientTypeChecked) {
                 document.getElementById('clientType').closest('.form-group').classList.add('error');
+                errors.push('client_type');
                 isValid = false;
             }
 
             const insuranceType = document.getElementById('insuranceType');
             if (!insuranceType.value) {
                 insuranceType.closest('.form-group').classList.add('error');
+                errors.push('insurance_type');
                 isValid = false;
             }
 
             const quoteConsent = document.getElementById('quoteConsent');
             if (quoteConsent && !quoteConsent.checked) {
                 quoteConsent.closest('.form-group').classList.add('error');
+                errors.push('consent');
                 isValid = false;
             }
+
+            // Which fields stop people (field names only, never what was typed)
+            errors.forEach(field => pushEvent({ event: 'form_error', form_id: 'quote', error_field: field }));
 
             if (isValid) {
                 // Analytics conversion event (non-PII only).
@@ -805,9 +799,11 @@ document.addEventListener('DOMContentLoaded', () => {
             const phone = document.getElementById('meetingPhone');
 
             let valid = true;
+            const errors = [];
 
             if (!name.value.trim()) {
                 name.style.borderColor = '#c0392b';
+                errors.push('name');
                 valid = false;
             } else {
                 name.style.borderColor = '';
@@ -815,6 +811,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
             if (!phone.value.trim()) {
                 phone.style.borderColor = '#c0392b';
+                errors.push('phone');
                 valid = false;
             } else {
                 phone.style.borderColor = '';
@@ -824,8 +821,10 @@ document.addEventListener('DOMContentLoaded', () => {
             if (meetingConsent) {
                 const consentGroup = meetingConsent.closest('.form-group');
                 consentGroup.classList.toggle('error', !meetingConsent.checked);
-                if (!meetingConsent.checked) valid = false;
+                if (!meetingConsent.checked) { errors.push('consent'); valid = false; }
             }
+
+            errors.forEach(field => pushEvent({ event: 'form_error', form_id: 'meeting', error_field: field }));
 
             if (valid) {
                 // Analytics conversion event (non-PII only).
@@ -855,6 +854,69 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
 });
+
+// --- Analytics (GTM dataLayer) ---
+// Every event carries page_language (ar/en). Nothing typed into a form is ever sent.
+//
+// Clicks: any element with data-track="<group>" data-track-id="<button>" sends
+//   { event: <group>, button_id, button_text[, client_type] }
+//   Groups: cta_click, contact_click, fra_verify_click, service_card_click, nav_click,
+//   segment_switch, faq_open. button_id is fixed and the same on both pages;
+//   button_text is the visible wording.
+// Forms: form_start { form_id } once per form, form_error { form_id, error_field } per
+//   field that fails validation (pushed from the validation code above).
+// Sections: data-track-view="<id>" sends section_view { section_id } once per page view.
+function pushEvent(data) {
+    window.dataLayer = window.dataLayer || [];
+    window.dataLayer.push(Object.assign(data, { page_language: document.documentElement.lang || 'en' }));
+}
+
+// Capture phase: runs before the page's own handlers (so it reads the state before the
+// click) and even if one of them stops the click.
+document.addEventListener('click', (e) => {
+    const el = e.target.closest('[data-track]');
+    if (!el) return;
+    // FAQ: count opens only; a click on an open question closes it
+    if (el.dataset.track === 'faq_open' && el.getAttribute('aria-expanded') === 'true') return;
+    // Segment tabs: clicking the tab already shown isn't a switch
+    if (el.dataset.track === 'segment_switch' && el.classList.contains('active')) return;
+    // Cards and the FRA links wrap a lot of text: report their title / verify line instead
+    const labelEl = el.querySelector('[data-track-label]') || el.querySelector('h3, h4') || el;
+    const data = {
+        event: el.dataset.track,
+        button_id: el.dataset.trackId,
+        // Icon-only buttons (WhatsApp) have no text: fall back to their aria-label
+        button_text: (labelEl.textContent.replace(/\s+/g, ' ').trim() || el.getAttribute('aria-label') || '').slice(0, 100)
+    };
+    if (el.dataset.clientType) data.client_type = el.dataset.clientType;
+    pushEvent(data);
+}, true);
+
+// form_start: the first field a visitor fills in, once per form per page view
+[['quote', document.getElementById('quoteForm')], ['meeting', document.getElementById('meeting')]]
+    .forEach(([formId, form]) => {
+        if (!form) return;
+        const start = (e) => {
+            if (!e.target.matches('input, select, textarea')) return;
+            form.removeEventListener('input', start);
+            form.removeEventListener('change', start);
+            pushEvent({ event: 'form_start', form_id: formId });
+        };
+        form.addEventListener('input', start);   // typing
+        form.addEventListener('change', start);  // radios, dropdowns, ticks
+    });
+
+// section_view: the section's top has come into the upper 60% of the screen
+if ('IntersectionObserver' in window) {
+    const viewObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (!entry.isIntersecting) return;
+            viewObserver.unobserve(entry.target);
+            pushEvent({ event: 'section_view', section_id: entry.target.dataset.trackView });
+        });
+    }, { rootMargin: '0px 0px -40% 0px' });
+    document.querySelectorAll('[data-track-view]').forEach(el => viewObserver.observe(el));
+}
 
 // --- Cookie consent ---
 // Consent Mode v2 defaults (all denied) and the replay of a saved choice run in <head>,

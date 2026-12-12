@@ -318,16 +318,16 @@
                 <span></span>
             </button>
             <ul class="nav-links" id="navLinks">
-                <li><a href="#services">Services</a></li>
-                <li><a href="#how-we-work">How We Work</a></li>
-                <li><a href="#partners">Our Partners</a></li>
-                <li><a href="#faq">FAQ</a></li>
-                <li><a href="#contact">Contact</a></li>
+                <li><a href="#services" data-track="nav_click" data-track-id="nav_services">Services</a></li>
+                <li><a href="#how-we-work" data-track="nav_click" data-track-id="nav_how_we_work">How We Work</a></li>
+                <li><a href="#partners" data-track="nav_click" data-track-id="nav_partners">Our Partners</a></li>
+                <li><a href="#faq" data-track="nav_click" data-track-id="nav_faq">FAQ</a></li>
+                <li><a href="#contact" data-track="nav_click" data-track-id="nav_contact">Contact</a></li>
             </ul>
             <div class="nav-actions">
-                <a href="#quote" class="btn btn-outline btn-sm">Request a Quote</a>
-                <a href="#meeting" class="btn btn-primary btn-sm">Book a Meeting</a>
-                <a href="../index.html" class="lang-toggle" aria-label="Switch language">
+                <a href="#quote" class="btn btn-outline btn-sm" data-track="cta_click" data-track-id="nav_quote">Request a Quote</a>
+                <a href="#meeting" class="btn btn-primary btn-sm" data-track="cta_click" data-track-id="nav_meeting">Book a Meeting</a>
+                <a href="../index.html" class="lang-toggle" data-track="nav_click" data-track-id="lang_switch" aria-label="Switch language">
                     <span class="lang-active">EN</span>
                     <span class="lang-divider">|</span>
                     <span class="lang-inactive">عربي</span>
@@ -353,15 +353,15 @@
                     <p class="hero-eyebrow">Licensed Insurance Brokerage in Egypt</p>
                     <h1 class="hero-headline" data-word-reveal>Grow Confident,<br> Perform Optimum.</h1>
                     <div class="hero-ctas">
-                        <a href="#quote" class="btn btn-primary btn-lg">Request a Quote</a>
-                        <a href="#meeting" class="btn btn-outline btn-lg">Book a Meeting</a>
+                        <a href="#quote" class="btn btn-primary btn-lg" data-track="cta_click" data-track-id="hero_quote">Request a Quote</a>
+                        <a href="#meeting" class="btn btn-outline btn-lg" data-track="cta_click" data-track-id="hero_meeting">Book a Meeting</a>
                     </div>
                     <div class="hero-trust">
-                        <a href="https://fra.gov.eg/en/company_records/company-record-1259n-2/" target="_blank" rel="noopener noreferrer" class="hero-fra-link">
+                        <a href="https://fra.gov.eg/en/company_records/company-record-1259n-2/" target="_blank" rel="noopener noreferrer" class="hero-fra-link" data-track="fra_verify_click" data-track-id="hero_fra_pill">
                             <img src="../static/financialRegulatoryAuthority.png" alt="FRA" class="hero-fra-logo">
                             <span class="hero-fra-text">
                                 <span class="hero-fra-main">Licensed &amp; Regulated by the <strong>Financial Regulatory Authority</strong> Reg. No. - <strong>91</strong></span>
-                                <span class="hero-fra-verify">Verify on the FRA registry
+                                <span class="hero-fra-verify" data-track-label>Verify on the FRA registry
                                     <svg class="hero-fra-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="13" height="13" aria-hidden="true"><path d="M7 17L17 7"/><path d="M7 7h10v10"/></svg>
                                 </span>
                             </span>
@@ -415,15 +415,15 @@
             <p class="section-subtitle reveal">Whether you're protecting your family or your business, we have you covered</p>
 
             <div class="segment-tabs reveal">
-                <button class="segment-tab active" data-segment="individual">For Individuals</button>
-                <button class="segment-tab" data-segment="corporate">For Businesses</button>
+                <button class="segment-tab active" data-segment="individual" data-track="segment_switch" data-track-id="individual">For Individuals</button>
+                <button class="segment-tab" data-segment="corporate" data-track="segment_switch" data-track-id="corporate">For Businesses</button>
             </div>
 
             <!-- Individual Cards -->
             <div class="segment-content active" id="segment-individual">
                 <div class="services-carousel reveal" data-carousel>
                     <div class="services-track" data-carousel-track tabindex="0" aria-label="Individual insurance solutions">
-                        <div class="service-card" data-client-type="individual" data-service="life-health">
+                        <div class="service-card" data-client-type="individual" data-service="life-health" data-track="service_card_click" data-track-id="life-health">
                             <div class="card-logo-banner card-banner-photo">
                                 <img src="../static/card-medical.webp" alt="Medical Insurance" class="card-logo-img" loading="lazy">
                             </div>
@@ -431,7 +431,7 @@
                             <p>Comprehensive medical plans to protect you and your family.</p>
                             <a href="#quote" class="card-cta">Get a Quote &rarr;</a>
                         </div>
-                        <div class="service-card" data-client-type="individual" data-service="home">
+                        <div class="service-card" data-client-type="individual" data-service="home" data-track="service_card_click" data-track-id="home">
                             <div class="card-logo-banner card-banner-photo">
                                 <img src="../static/card-home.webp" alt="Home Insurance" class="card-logo-img" loading="lazy">
                             </div>
@@ -439,7 +439,7 @@
                             <p>Protect your home and belongings against fire, theft, and natural disasters.</p>
                             <a href="#quote" class="card-cta">Get a Quote &rarr;</a>
                         </div>
-                        <div class="service-card" data-client-type="individual" data-service="motor">
+                        <div class="service-card" data-client-type="individual" data-service="motor" data-track="service_card_click" data-track-id="motor">
                             <div class="card-logo-banner card-banner-photo">
                                 <img src="../static/card-motor.webp" alt="Motor Insurance" class="card-logo-img" loading="lazy">
                             </div>
@@ -447,7 +447,7 @@
                             <p>Comprehensive and third-party motor coverage at competitive rates.</p>
                             <a href="#quote" class="card-cta">Get a Quote &rarr;</a>
                         </div>
-                        <div class="service-card" data-client-type="individual" data-service="personal-accident">
+                        <div class="service-card" data-client-type="individual" data-service="personal-accident" data-track="service_card_click" data-track-id="personal-accident">
                             <div class="card-logo-banner card-banner-photo">
                                 <img src="../static/card-accident.webp" alt="Personal Accident" class="card-logo-img" loading="lazy">
                             </div>
@@ -468,7 +468,7 @@
                 <div class="segment-content" id="segment-corporate">
                     <div class="services-carousel reveal" data-carousel>
                         <div class="services-track" data-carousel-track tabindex="0" aria-label="Business insurance solutions">
-                            <div class="service-card" data-client-type="corporate" data-service="property">
+                            <div class="service-card" data-client-type="corporate" data-service="property" data-track="service_card_click" data-track-id="property">
                                 <div class="card-logo-banner card-banner-photo">
                                     <img src="../static/card-property.webp" alt="Property Insurance" class="card-logo-img"
                                         loading="lazy">
@@ -477,7 +477,7 @@
                                 <p>Comprehensive coverage for your buildings, assets, and business properties against fire, natural disasters, and unforeseen damage.</p>
                                 <a href="#quote" class="card-cta">Get a Quote &rarr;</a>
                             </div>
-                            <div class="service-card" data-client-type="corporate" data-service="employee-benefits">
+                            <div class="service-card" data-client-type="corporate" data-service="employee-benefits" data-track="service_card_click" data-track-id="employee-benefits">
                                 <div class="card-logo-banner card-banner-photo">
                                     <img src="../static/card-benefits.webp" alt="Employee Benefits" class="card-logo-img"
                                         loading="lazy">
@@ -487,7 +487,7 @@
                                     retirement plans.</p>
                                 <a href="#quote" class="card-cta">Get a Quote &rarr;</a>
                             </div>
-                            <div class="service-card" data-client-type="corporate" data-service="marine-cargo">
+                            <div class="service-card" data-client-type="corporate" data-service="marine-cargo" data-track="service_card_click" data-track-id="marine-cargo">
                                 <div class="card-logo-banner card-banner-photo">
                                     <img src="../static/card-marine.webp" alt="Marine & Cargo Insurance" class="card-logo-img"
                                         loading="lazy">
@@ -497,7 +497,7 @@
                                     chain and logistics.</p>
                                 <a href="#quote" class="card-cta">Get a Quote &rarr;</a>
                             </div>
-                            <div class="service-card" data-client-type="corporate" data-service="liability">
+                            <div class="service-card" data-client-type="corporate" data-service="liability" data-track="service_card_click" data-track-id="liability">
                                 <div class="card-logo-banner card-banner-photo">
                                     <img src="../static/card-liability.webp" alt="Liability Insurance" class="card-logo-img"
                                         loading="lazy">
@@ -507,7 +507,7 @@
                                     property damage, and legal liability.</p>
                                 <a href="#quote" class="card-cta">Get a Quote &rarr;</a>
                             </div>
-                            <div class="service-card" data-client-type="corporate" data-service="cybersecurity">
+                            <div class="service-card" data-client-type="corporate" data-service="cybersecurity" data-track="service_card_click" data-track-id="cybersecurity">
                                 <div class="card-logo-banner card-banner-photo">
                                     <img src="../static/card-cyber.webp" alt="Cybersecurity Insurance" class="card-logo-img"
                                         loading="lazy">
@@ -598,7 +598,7 @@
                 </div>
             </div>
             <div class="section-cta reveal">
-                <a href="#quote" class="btn btn-primary btn-lg">Ready to get started? Request a Quote</a>
+                <a href="#quote" class="btn btn-primary btn-lg" data-track="cta_click" data-track-id="how_we_work_quote">Ready to get started? Request a Quote</a>
             </div>
         </div>
     </section>
@@ -751,13 +751,13 @@
                 </div>
             </div>
             <div class="section-cta reveal">
-                <a href="#quote" class="btn btn-primary btn-lg">Join 200+ businesses we protect</a>
+                <a href="#quote" class="btn btn-primary btn-lg" data-track="cta_click" data-track-id="testimonials_quote">Join 200+ businesses we protect</a>
             </div>
         </div>
     </section>
 
     <!-- Quote Request Form -->
-    <section class="section section--gray" id="quote">
+    <section class="section section--gray" id="quote" data-track-view="quote">
         <div class="section-shapes" aria-hidden="true"></div>
         <div class="container">
             <h2 class="section-title reveal" data-word-reveal>Get Your Free Insurance Quote</h2>
@@ -815,7 +815,7 @@
                         </label>
                         <span class="form-error" id="quoteConsent-error" role="alert" aria-live="polite">Please give your consent before sending the request</span>
                     </div>
-                    <button type="submit" class="btn btn-primary btn-lg btn-full">Request a Quote</button>
+                    <button type="submit" class="btn btn-primary btn-lg btn-full" data-track="cta_click" data-track-id="quote_form_send">Request a Quote</button>
                 </form>
                 <div class="form-sidebar" id="meeting">
                     <div class="meeting-card">
@@ -845,7 +845,7 @@
                                 </label>
                                 <span class="form-error" id="meetingConsent-error" role="alert" aria-live="polite">Please give your consent before booking the meeting</span>
                             </div>
-                            <button type="button" class="btn btn-accent btn-full" id="meetingBtn">Book a Meeting</button>
+                            <button type="button" class="btn btn-accent btn-full" id="meetingBtn" data-track="cta_click" data-track-id="meeting_form_send">Book a Meeting</button>
                         </div>
                     </div>
                     <div class="trust-signals">
@@ -963,7 +963,7 @@
             <p class="section-subtitle reveal">Answers to the questions our clients ask most</p>
             <div class="accordion reveal">
                 <div class="accordion-item">
-                    <button class="accordion-header" aria-expanded="false">
+                    <button class="accordion-header" aria-expanded="false" data-track="faq_open" data-track-id="faq_broker_vs_insurer">
                         <span>What is an insurance broker and how is it different from an insurer?</span>
                         <svg class="accordion-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
                     </button>
@@ -972,7 +972,7 @@
                     </div>
                 </div>
                 <div class="accordion-item">
-                    <button class="accordion-header" aria-expanded="false">
+                    <button class="accordion-header" aria-expanded="false" data-track="faq_open" data-track-id="faq_fees">
                         <span>Are Optimum Performance's services free?</span>
                         <svg class="accordion-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
                     </button>
@@ -981,7 +981,7 @@
                     </div>
                 </div>
                 <div class="accordion-item">
-                    <button class="accordion-header" aria-expanded="false">
+                    <button class="accordion-header" aria-expanded="false" data-track="faq_open" data-track-id="faq_claims">
                         <span>What happens when I file an insurance claim?</span>
                         <svg class="accordion-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
                     </button>
@@ -990,7 +990,7 @@
                     </div>
                 </div>
                 <div class="accordion-item">
-                    <button class="accordion-header" aria-expanded="false">
+                    <button class="accordion-header" aria-expanded="false" data-track="faq_open" data-track-id="faq_licence">
                         <span>Is Optimum Performance a licensed company?</span>
                         <svg class="accordion-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
                     </button>
@@ -999,7 +999,7 @@
                     </div>
                 </div>
                 <div class="accordion-item">
-                    <button class="accordion-header" aria-expanded="false">
+                    <button class="accordion-header" aria-expanded="false" data-track="faq_open" data-track-id="faq_switch_policy">
                         <span>Can I switch my current policy and move to you?</span>
                         <svg class="accordion-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
                     </button>
@@ -1018,7 +1018,7 @@
     <section class="fra-strip">
         <img src="../static/financialRegulatoryAuthority.png" class="fra-watermark" alt="" aria-hidden="true" loading="lazy">
         <div class="container">
-            <a href="https://fra.gov.eg/en/company_records/company-record-1259n-2/" target="_blank" rel="noopener noreferrer" class="fra-card reveal">
+            <a href="https://fra.gov.eg/en/company_records/company-record-1259n-2/" target="_blank" rel="noopener noreferrer" class="fra-card reveal" data-track="fra_verify_click" data-track-id="fra_strip_card">
                 <span class="fra-regblock">
                     <span class="fra-regnum">91</span>
                     <span class="fra-reglabel">Reg. No. · October 2019</span>
@@ -1033,7 +1033,7 @@
                     </span>
                 </span>
                 <span class="fra-vline" aria-hidden="true"></span>
-                <span class="fra-verify">
+                <span class="fra-verify" data-track-label>
                     <span>Verify on the FRA registry</span>
                     <svg class="fra-verify-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14" aria-hidden="true"><path d="M7 17L17 7"/><path d="M7 7h10v10"/></svg>
                 </span>
@@ -1042,9 +1042,9 @@
                 <p>
                     <span class="fra-cx-seg">Have a complaint? You may contact the FRA directly, provided all required insurance documents are available</span>
                     <span class="fra-cx-dot" aria-hidden="true"></span>
-                    <span class="fra-cx-seg"><a href="mailto:info@fra.gov.eg">info@fra.gov.eg</a></span>
+                    <span class="fra-cx-seg"><a href="mailto:info@fra.gov.eg" data-track="fra_verify_click" data-track-id="fra_complaints_email">info@fra.gov.eg</a></span>
                     <span class="fra-cx-dot" aria-hidden="true"></span>
-                    <span class="fra-cx-seg"><a href="https://fra.gov.eg/wp-content/uploads/2021/05/guide-1.pdf" target="_blank" rel="noopener noreferrer" class="fra-cx-guide">Customer protection guide<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="11" height="11" aria-hidden="true"><path d="M7 17L17 7"/><path d="M7 7h10v10"/></svg></a></span>
+                    <span class="fra-cx-seg"><a href="https://fra.gov.eg/wp-content/uploads/2021/05/guide-1.pdf" target="_blank" rel="noopener noreferrer" class="fra-cx-guide" data-track="fra_verify_click" data-track-id="fra_protection_guide">Customer protection guide<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="11" height="11" aria-hidden="true"><path d="M7 17L17 7"/><path d="M7 7h10v10"/></svg></a></span>
                 </p>
             </div>
         </div>
@@ -1061,11 +1061,11 @@
                 <div class="footer-links">
                     <h5>Quick Links</h5>
                     <ul>
-                        <li><a href="#services">Services</a></li>
-                        <li><a href="#how-we-work">How We Work</a></li>
-                        <li><a href="#quote">Get a Quote</a></li>
-                        <li><a href="#faq">FAQ</a></li>
-                        <li><a href="#about">About Us</a></li>
+                        <li><a href="#services" data-track="nav_click" data-track-id="footer_services">Services</a></li>
+                        <li><a href="#how-we-work" data-track="nav_click" data-track-id="footer_how_we_work">How We Work</a></li>
+                        <li><a href="#quote" data-track="cta_click" data-track-id="footer_quote">Get a Quote</a></li>
+                        <li><a href="#faq" data-track="nav_click" data-track-id="footer_faq">FAQ</a></li>
+                        <li><a href="#about" data-track="nav_click" data-track-id="footer_about">About Us</a></li>
                     </ul>
                 </div>
                 <div class="footer-contact">
@@ -1073,19 +1073,19 @@
                     <ul>
                         <li>
                             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
-                            <a href="mailto:hello@op-eg.com" class="footer-social-link" dir="ltr">hello@op-eg.com</a>
+                            <a href="mailto:hello@op-eg.com" class="footer-social-link" data-track="contact_click" data-track-id="footer_email" dir="ltr">hello@op-eg.com</a>
                         </li>
                         <li>
                             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
-                            <a href="tel:+201000015558" class="footer-social-link" dir="ltr">+010 000 1555 8</a>
+                            <a href="tel:+201000015558" class="footer-social-link" data-track="contact_click" data-track-id="footer_phone" dir="ltr">+010 000 1555 8</a>
                         </li>
                         <li>
                             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
-                            <a href="https://maps.app.goo.gl/MVdtJ9LRSxjwHo9v8" target="_blank" rel="noopener noreferrer" class="footer-social-link">1/65 El Saada St. Zahraa el Maadi, Cairo</a>
+                            <a href="https://maps.app.goo.gl/MVdtJ9LRSxjwHo9v8" target="_blank" rel="noopener noreferrer" class="footer-social-link" data-track="contact_click" data-track-id="footer_address">1/65 El Saada St. Zahraa el Maadi, Cairo</a>
                         </li>
                         <li>
                             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-4 0v7h-4v-7a6 6 0 016-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
-                            <a href="https://www.linkedin.com/company/opeginsurance" target="_blank" rel="noopener noreferrer" class="footer-social-link" dir="ltr">LinkedIn</a>
+                            <a href="https://www.linkedin.com/company/opeginsurance" target="_blank" rel="noopener noreferrer" class="footer-social-link" data-track="contact_click" data-track-id="footer_linkedin" dir="ltr">LinkedIn</a>
                         </li>
                     </ul>
                 </div>
@@ -1099,7 +1099,7 @@
     </footer>
 
     <!-- WhatsApp Floating Button -->
-    <a href="https://wa.me/201000015558" target="_blank" rel="noopener noreferrer" class="whatsapp-float" aria-label="Chat with us on WhatsApp">
+    <a href="https://wa.me/201000015558" target="_blank" rel="noopener noreferrer" class="whatsapp-float" data-track="contact_click" data-track-id="whatsapp_float" aria-label="Chat with us on WhatsApp">
         <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="#fff"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
     </a>
 
