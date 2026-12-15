@@ -1811,6 +1811,12 @@ html:not(.intro-play) .hero-fra-link::after {
     margin-bottom: 0.75rem;
 }
 
+.accordion-body a {
+    color: var(--color-primary);
+    text-decoration: underline;
+    text-underline-offset: 0.15em;
+}
+
 .accordion-body h4 {
     font-size: 1.05rem;
     font-weight: 700;
