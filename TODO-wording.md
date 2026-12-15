@@ -9,6 +9,7 @@ Each of these is flagged on the page itself: a dashed orange outline with a "ق�
 - [ ] **FAQ answer 3, `ماذا يحدث عند تقديم مطالبة تأمين؟`** — the new answer was left empty. The current answer is still shown.
 - [ ] **Engineering insurance description** — it will get a description of its own; the wording is still to be written. The current text is a placeholder that repeats property insurance.
 - [ ] **Images for four cards** — corporate personal accident, corporate engineering, individual loan repayment protection, and marine & cargo (its picture was removed on request). Their banners are empty.
+- [ ] **Individual `تأمين ضمان مخاطر عدم السداد` description** — long next to the other cards; a shorter wording is to be chosen.
 - [ ] **Corporate `تأمين الحوادث الشخصية` description** — long next to the other cards. Decide whether to shorten it, and to what wording.
 - [ ] **Hero company line** — now under the headline in gold, Arabic in Amiri. This was a first try at the font; confirm or pick another.
 
