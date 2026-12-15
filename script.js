@@ -631,7 +631,8 @@ document.addEventListener('DOMContentLoaded', () => {
             { value: 'employee-benefits', label: 'Employee Benefits' },
             { value: 'marine-cargo', label: 'Marine & Cargo Insurance' },
             { value: 'liability', label: 'Liability' },
-            { value: 'cybersecurity', label: 'Cybersecurity Insurance' }
+            { value: 'cybersecurity', label: 'Cybersecurity Insurance' },
+            { value: 'personal-accident', label: 'Personal Accident Insurance' }
         ]
     };
 
@@ -647,7 +648,8 @@ document.addEventListener('DOMContentLoaded', () => {
             { value: 'employee-benefits', label: 'مزايا الموظفين' },
             { value: 'marine-cargo', label: 'التأمين البحري والشحن' },
             { value: 'liability', label: 'المسؤولية' },
-            { value: 'cybersecurity', label: 'التأمين السيبراني' }
+            { value: 'cybersecurity', label: 'التأمين السيبراني' },
+            { value: 'personal-accident', label: 'تأمين الحوادث الشخصية' }
         ]
     };
 
