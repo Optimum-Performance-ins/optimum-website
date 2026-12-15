@@ -3141,13 +3141,20 @@ html.intro-play .nav-logo img {
     top: 0.5rem;
 }
 
+/* An accordion item clips its overflow too: sit inside it, clear of the question text */
+.accordion-item .decision-flag {
+    top: 0.15rem;
+    inset-inline-start: auto;
+    inset-inline-end: 3.5rem;
+}
+
 .decision-flag:focus-visible {
     outline: 2px solid #1a1a2e;
     outline-offset: 2px;
 }
 
 .decision-pop {
-    position: fixed;
+    position: absolute;
     z-index: 10000;
     width: min(22rem, calc(100vw - 16px));
     padding: 0.9rem 1rem;

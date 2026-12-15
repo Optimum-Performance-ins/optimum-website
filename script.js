@@ -1070,15 +1070,16 @@ if ('IntersectionObserver' in window) {
         body.textContent = text;
         pop.append(title, body);
         pop.hidden = false;
-        // Fixed to the viewport so carousels and clipped sections can't cut it off
+        // Placed on the page itself (not inside the element) so carousels and clipped
+        // sections can't cut it off, and so it scrolls with the element it describes
         const r = flag.getBoundingClientRect();
         const w = pop.offsetWidth;
         const h = pop.offsetHeight;
         const left = Math.min(Math.max(8, isAr ? r.right - w : r.left), window.innerWidth - w - 8);
         let top = r.bottom + 8;
         if (top + h > window.innerHeight - 8) top = Math.max(8, r.top - h - 8);
-        pop.style.left = left + 'px';
-        pop.style.top = top + 'px';
+        pop.style.left = (left + window.scrollX) + 'px';
+        pop.style.top = (top + window.scrollY) + 'px';
         flag.setAttribute('aria-expanded', 'true');
         openFlag = flag;
     };
@@ -1111,6 +1112,5 @@ if ('IntersectionObserver' in window) {
             flag.focus();
         }
     });
-    window.addEventListener('scroll', close, { passive: true });
     window.addEventListener('resize', close);
 })();
