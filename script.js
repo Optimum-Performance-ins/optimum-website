@@ -1031,3 +1031,80 @@ if ('IntersectionObserver' in window) {
         });
     });
 })();
+// --- Review markers (temporary) ---
+// Any element with data-decision="..." gets a flag button; clicking it opens a note
+// explaining the wording decision that is still open. Before go-live, remove this block,
+// the "Review markers" CSS and every data-decision attribute.
+(function () {
+    const marked = document.querySelectorAll('[data-decision]');
+    if (!marked.length) return;
+    const isAr = (document.documentElement.lang || '').indexOf('ar') === 0;
+    const label = isAr ? 'قرار مطلوب' : 'Decision needed';
+
+    const pop = document.createElement('div');
+    pop.className = 'decision-pop';
+    pop.id = 'decision-pop';
+    pop.setAttribute('role', 'note');
+    pop.hidden = true;
+    document.body.appendChild(pop);
+
+    let openFlag = null;
+    const close = () => {
+        if (!openFlag) return;
+        openFlag.setAttribute('aria-expanded', 'false');
+        openFlag = null;
+        pop.hidden = true;
+    };
+    const open = (flag, text) => {
+        close();
+        pop.textContent = '';
+        const title = document.createElement('strong');
+        title.textContent = label;
+        const body = document.createElement('span');
+        body.textContent = text;
+        pop.append(title, body);
+        pop.hidden = false;
+        // Fixed to the viewport so carousels and clipped sections can't cut it off
+        const r = flag.getBoundingClientRect();
+        const w = pop.offsetWidth;
+        const h = pop.offsetHeight;
+        const left = Math.min(Math.max(8, isAr ? r.right - w : r.left), window.innerWidth - w - 8);
+        let top = r.bottom + 8;
+        if (top + h > window.innerHeight - 8) top = Math.max(8, r.top - h - 8);
+        pop.style.left = left + 'px';
+        pop.style.top = top + 'px';
+        flag.setAttribute('aria-expanded', 'true');
+        openFlag = flag;
+    };
+
+    marked.forEach(el => {
+        el.classList.add('has-decision');
+        const flag = document.createElement('button');
+        flag.type = 'button';
+        flag.className = 'decision-flag';
+        flag.setAttribute('aria-expanded', 'false');
+        flag.setAttribute('aria-controls', 'decision-pop');
+        flag.textContent = label;
+        flag.addEventListener('click', (e) => {
+            // Keep the click away from the marked element's own handlers and analytics
+            e.preventDefault();
+            e.stopPropagation();
+            if (openFlag === flag) close();
+            else open(flag, el.dataset.decision);
+        });
+        el.appendChild(flag);
+    });
+
+    document.addEventListener('click', (e) => {
+        if (openFlag && !pop.contains(e.target)) close();
+    });
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && openFlag) {
+            const flag = openFlag;
+            close();
+            flag.focus();
+        }
+    });
+    window.addEventListener('scroll', close, { passive: true });
+    window.addEventListener('resize', close);
+})();
