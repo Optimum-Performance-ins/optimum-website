@@ -1092,19 +1092,23 @@ if ('IntersectionObserver' in window) {
         flag.setAttribute('aria-expanded', 'false');
         flag.setAttribute('aria-controls', 'decision-pop');
         flag.textContent = label;
-        flag.addEventListener('click', (e) => {
-            // Keep the click away from the marked element's own handlers and analytics
-            e.preventDefault();
-            e.stopPropagation();
-            if (openFlag === flag) close();
-            else open(flag, el.dataset.decision);
-        });
         el.appendChild(flag);
     });
 
+    // One capturing listener instead of one per flag: the carousels clone their cards, flag
+    // included, and a clone would not carry its own listener. Capturing also keeps the click
+    // away from the marked element's own handlers and from analytics.
     document.addEventListener('click', (e) => {
-        if (openFlag && !pop.contains(e.target)) close();
-    });
+        const flag = e.target.closest('.decision-flag');
+        if (flag) {
+            e.preventDefault();
+            e.stopPropagation();
+            if (openFlag === flag) close();
+            else open(flag, flag.parentElement.dataset.decision);
+        } else if (openFlag && !pop.contains(e.target)) {
+            close();
+        }
+    }, true);
     document.addEventListener('keydown', (e) => {
         if (e.key === 'Escape' && openFlag) {
             const flag = openFlag;
