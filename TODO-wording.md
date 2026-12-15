@@ -6,7 +6,6 @@ Copy changes requested on 2026-12-15. Each item was applied as its own commit.
 
 Each of these is flagged on the page itself: a dashed orange outline with a "قرار مطلوب" / "Decision needed" button that opens a note describing the question.
 
-- [ ] **Pain point `تدفع أقساط زائدة؟`** — a change was requested but no replacement wording was given. The current text is still shown.
 - [ ] **FAQ answer 3, `ماذا يحدث عند تقديم مطالبة تأمين؟`** — the new answer was left empty. The current answer is still shown.
 - [ ] **Engineering insurance description** — it will get a description of its own; the wording is still to be written. The current text is a placeholder that repeats property insurance.
 - [ ] **Images for four cards** — corporate personal accident, corporate engineering, individual loan repayment protection, and marine & cargo (its picture was removed on request). Their banners are empty.
@@ -27,6 +26,7 @@ Each of these is flagged on the page itself: a dashed orange outline with a "ق�
 - [x] `ومنظمة` removed in all four places (hero pill, FAQ licence answer, FRA strip, footer). English: "and regulated" removed from the same four.
 
 ### Pain points
+- [x] `تدفع أقساط زائدة؟` → `أقساط أعلى من اللازم؟` (English stays "Overpaying for premiums?")
 - [x] `ثغرات في الوثيقة لا تعلم عنها؟` → `تفاصيل في الوثيقة لا تعلم عنها؟`
 
 ### Services — existing cards
@@ -62,4 +62,4 @@ Descriptions from https://optimum-website-k696.vercel.app/#services, in both lan
 - [x] Policy-switching question removed and replaced by a closing call to action (both languages): `ابدأ الآن - اطلب عرض سعر مجاناً` / "Get started - request a free quote", leading to the quote form (confirmed).
 
 ### English page
-Every change above is mirrored in `en/index.html`, with the Arabic rewording translated. The exceptions are the two items still showing their old text (the overpaying pain point and FAQ answer 3) and `نتفاوض`, a grammar fix with no English equivalent.
+Every change above is mirrored in `en/index.html`, with the Arabic rewording translated. The exceptions are FAQ answer 3, which still shows its old text, and `نتفاوض`, a grammar fix with no English equivalent.
