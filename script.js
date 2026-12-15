@@ -624,7 +624,8 @@ document.addEventListener('DOMContentLoaded', () => {
             { value: 'life-health', label: 'Medical Insurance' },
             { value: 'home', label: 'Home Insurance' },
             { value: 'motor', label: 'Motor Insurance' },
-            { value: 'personal-accident', label: 'Personal Accident' }
+            { value: 'personal-accident', label: 'Personal Accident' },
+            { value: 'loan-protection', label: 'Loan Repayment Protection Insurance' }
         ],
         corporate: [
             { value: 'property', label: 'Property Insurance' },
@@ -642,7 +643,8 @@ document.addEventListener('DOMContentLoaded', () => {
             { value: 'life-health', label: 'التأمين الطبي' },
             { value: 'home', label: 'تأمين المنزل' },
             { value: 'motor', label: 'تأمين السيارات' },
-            { value: 'personal-accident', label: 'الحوادث الشخصية' }
+            { value: 'personal-accident', label: 'الحوادث الشخصية' },
+            { value: 'loan-protection', label: 'تأمين ضمان مخاطر عدم السداد' }
         ],
         corporate: [
             { value: 'property', label: 'تأمين الممتلكات' },
