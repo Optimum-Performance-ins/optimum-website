@@ -8,7 +8,6 @@ Each of these is flagged on the page itself: a dashed orange outline with a "ق�
 
 - [ ] **Pain point `تدفع أقساط زائدة؟`** — a change was requested but no replacement wording was given. The current text is still shown.
 - [ ] **FAQ answer 3, `ماذا يحدث عند تقديم مطالبة تأمين؟`** — the new answer was left empty. The current answer is still shown.
-- [ ] **Closing call to action under the FAQ** — it replaced the policy-switching question. The button reads `ابدأ الآن - اطلب عرض سعر مجاناً` / "Get started - request a free quote" and leads to the quote form; both the wording and the target are placeholders.
 - [ ] **Engineering insurance description** — taken from the reference site as asked, but there it is the same text as property insurance. Decide whether it gets a description of its own.
 - [ ] **Images for four cards** — corporate personal accident, corporate engineering, individual loan repayment protection, and marine & cargo (its picture was removed on request). Their banners are empty.
 - [ ] **Corporate `تأمين الحوادث الشخصية` description** — long next to the other cards. Decide whether to shorten it, and to what wording.
@@ -60,7 +59,7 @@ Descriptions from https://optimum-website-k696.vercel.app/#services, in both lan
 - [x] Answer 1 rewritten (what a broker is).
 - [x] Answer 2 rewritten (fees), with the spelling corrected.
 - [x] Answer 4: `(FRA) برقم قيد ٩١، منذ أكتوبر 2019` links to the FRA licence card (both languages).
-- [x] Policy-switching question removed and replaced by a closing call to action (both languages).
+- [x] Policy-switching question removed and replaced by a closing call to action (both languages): `ابدأ الآن - اطلب عرض سعر مجاناً` / "Get started - request a free quote", leading to the quote form (confirmed).
 
 ### English page
 Every change above is mirrored in `en/index.html`, with the Arabic rewording translated. The exceptions are the two items still showing their old text (the overpaying pain point and FAQ answer 3) and `نتفاوض`, a grammar fix with no English equivalent.
